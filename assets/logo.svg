@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="InterviewAI logo">
+  <path d="M52 18 h136 a34 34 0 0 1 34 34 v136 a34 34 0 0 1 -34 34 H52 a34 34 0 0 1 -34 -34 V52 a34 34 0 0 1 34 -34 z" fill="#232946"/>
+  <path d="M58 40 h124 a22 22 0 0 1 22 22 v116 a22 22 0 0 1 -22 22 H58 a22 22 0 0 1 -22 -22 V62 a22 22 0 0 1 22 -22 z" fill="none" stroke="#F6F1E7" stroke-opacity="0.45" stroke-width="4" stroke-dasharray="10 8"/>
+  <g transform="translate(48 48) scale(6)" fill="none" stroke="#F6F1E7" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.3 4.6h15.4c.7 0 1.2.5 1.2 1.2v9.1c0 .7-.5 1.2-1.2 1.2h-7.4l-4.5 3.7v-3.7H4.3c-.7 0-1.2-.5-1.2-1.2V5.8c0-.7.5-1.2 1.2-1.2z"/>
+    <rect x="10.1" y="7" width="3.8" height="6" rx="1.9"/>
+    <path d="M8.7 10.4a3.3 3.3 0 0 0 6.6 0M12 13.7v1.3"/>
+  </g>
+</svg>

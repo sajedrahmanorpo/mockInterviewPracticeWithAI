@@ -1,0 +1,2008 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23232946'/%3E%3Cpath d='M14 13h36v27H34L22 50V40h-8z' fill='none' stroke='%23F6F1E7' stroke-width='4' stroke-linejoin='round'/%3E%3Crect x='27' y='19' width='10' height='15' rx='5' fill='none' stroke='%23F6F1E7' stroke-width='4'/%3E%3Cpath d='M22 28a10 10 0 0 0 20 0M32 38v3' fill='none' stroke='%23F6F1E7' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+<title>InterviewAI — Mock Interview Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500;1,6..72,600&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Two colours only: deep ink indigo + warm cream. Every other tone is a mix of these two. */
+  :root{
+    --ink:#232946; --cream:#F6F1E7; --paper:var(--cream);
+    --ink-88:color-mix(in srgb,var(--ink) 88%,var(--cream));
+    --ink-80:color-mix(in srgb,var(--ink) 80%,var(--cream));
+    --ink-65:color-mix(in srgb,var(--ink) 65%,var(--cream));
+    --ink-50:color-mix(in srgb,var(--ink) 50%,var(--cream));
+    --ink-35:color-mix(in srgb,var(--ink) 35%,var(--cream));
+    --ink-22:color-mix(in srgb,var(--ink) 22%,var(--cream));
+    --ink-14:color-mix(in srgb,var(--ink) 14%,var(--cream));
+    --ink-08:color-mix(in srgb,var(--ink) 8%,var(--cream));
+    --ink-05:color-mix(in srgb,var(--ink) 5%,var(--cream));
+    --cream-82:color-mix(in srgb,var(--cream) 82%,var(--ink));
+    --cream-70:color-mix(in srgb,var(--cream) 70%,var(--ink));
+    --cream-45:color-mix(in srgb,var(--cream) 45%,var(--ink));
+    --radius:16px; --radius-sm:12px;
+    --gutter:clamp(14px,3.4vw,34px);
+    --card-pad:clamp(18px,2.8vw,28px);
+    --section-gap:clamp(18px,3vw,28px);
+    --tile-radius:15px 15px 15px 5px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;color:var(--ink);background:var(--ink-05);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.55;overflow-x:clip;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  button,input,textarea{font:inherit}
+  button{cursor:pointer;min-height:44px;color:inherit;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{
+    outline:3px solid var(--ink-50);outline-offset:3px}
+  ::selection{background:var(--ink);color:var(--cream)}
+  .wrap{width:min(1180px,100%);margin:0 auto;
+    padding:clamp(14px,2.6vw,24px) max(var(--gutter),env(safe-area-inset-left,0px)) clamp(52px,7vw,76px) max(var(--gutter),env(safe-area-inset-right,0px))}
+  .icn{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-4px}
+  .icn.sm{width:16px;height:16px;vertical-align:-3px}
+  .icn.lg{width:27px;height:27px}
+  .icn.brand-mark{width:24px;height:24px}
+  p,b,span,button{overflow-wrap:break-word}
+
+  /* ruled masthead */
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px 22px;
+    padding:2px 0 16px;border-bottom:2px solid var(--ink);margin-bottom:var(--section-gap)}
+  .brandline{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px;min-width:0;line-height:1.3}
+  .brand-ic{position:relative;width:44px;height:44px;border-radius:var(--tile-radius);background:var(--ink);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;flex:none;transform:rotate(-2deg)}
+  .brand-ic::after{content:"";position:absolute;inset:4px;border:1.5px dashed var(--cream-45);
+    border-radius:11px 11px 11px 3px;pointer-events:none}
+  .brandline span.sub-line{color:var(--ink-65);font-weight:600}
+  .top-right{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0}
+  .mode-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--paper);
+    border:1.5px solid var(--ink-22);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700;
+    color:var(--ink-80);min-height:44px;text-align:center}
+  .mode-pill .icn{width:17px;height:17px}
+  .mode-pill.connected{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--paper);
+    border:1.5px solid var(--ink-22);border-radius:999px;padding:4px}
+  .tabs button{border:0;background:transparent;border-radius:999px;padding:9px 16px;font-weight:700;
+    color:var(--ink-65);min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+  .tabs button .icn{width:18px;height:18px}
+  .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+  .tabs button:disabled{opacity:.45;cursor:default}
+
+  h1{font-family:"Newsreader",Georgia,serif;font-size:clamp(34px,6vw,58px);line-height:1.04;
+    margin:4px 0 12px;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+  h1.page-title{font-size:clamp(31px,5vw,44px)}
+  h1 em{font-style:italic;padding-bottom:6px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 9' preserveAspectRatio='none'%3E%3Cpath d='M2 6 C 30 2, 60 8, 118 3' fill='none' stroke='%23F6F1E7' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/100% 8px no-repeat}
+  .lede{color:var(--ink-80);font-size:clamp(16px,2vw,18px);max-width:68ch;margin:0 0 26px}
+  h2{font-size:clamp(17px,2vw,19px);line-height:1.3;margin:0 0 5px;font-weight:800;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h2 .icn{color:var(--ink);width:22px;height:22px}
+  .sub{color:var(--ink-65);font-size:14.5px;margin:0}
+  .bars-wrap{margin-top:24px}
+  .qa-list{margin-top:10px}
+  .follow-note{text-align:center;margin-top:12px}
+
+  /* hero: flat indigo, cream type, taped paper note */
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(280px,.88fr);
+    gap:clamp(24px,4vw,42px);align-items:center;background:var(--ink);color:var(--cream);
+    border-radius:20px;padding:clamp(24px,4vw,40px);margin-bottom:var(--section-gap);overflow:hidden}
+  .hero-grid>*{min-width:0}
+  .hero-grid h1{color:var(--cream)}
+  .hero-grid .lede{color:var(--cream-82);margin-bottom:26px}
+  .steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.6vw,24px)}
+  .steps::before{content:"";position:absolute;left:8px;right:8px;top:-13px;border-top:2px dotted var(--cream-45)}
+  .step{position:relative;border-top:1.5px solid var(--cream-45);padding-top:14px;min-width:0}
+  .step::before{content:"";position:absolute;top:-5px;left:0;width:8px;height:8px;border-radius:50%;background:var(--cream)}
+  .step b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:6px;color:var(--cream);flex-wrap:wrap}
+  .step b .num{font-family:"Newsreader",Georgia,serif;font-style:italic;font-weight:600;font-size:18px}
+  .step b .icn{width:19px;height:19px}
+  .step p{margin:0;color:var(--cream-82);font-size:13.5px;line-height:1.55}
+  .card{background:var(--paper);border:1.5px solid var(--ink-22);border-radius:var(--radius);
+    padding:var(--card-pad);min-width:0}
+  .card + .card{margin-top:var(--section-gap)}
+  .card.sample-card{position:relative;background:var(--cream);color:var(--ink);border:1.5px dashed var(--ink-35);
+    transform:rotate(-.7deg);box-shadow:9px 9px 0 var(--cream-45);
+    display:flex;flex-direction:column;justify-content:center}
+  .card.sample-card::before,.question-card::before{content:"";position:absolute;top:-13px;left:50%;
+    width:92px;height:24px;transform:translateX(-50%) rotate(-2deg);
+    background:repeating-linear-gradient(45deg,var(--cream-70) 0 7px,var(--cream-82) 7px 14px);border:1px dashed var(--ink-35);
+    opacity:.92;pointer-events:none}
+  .sample-arrow{position:absolute;right:16px;bottom:12px;color:var(--ink-35);transform:rotate(8deg)}
+  .sample-arrow .icn{width:30px;height:30px}
+  .sample-card .sample-label{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;
+    letter-spacing:.07em;text-transform:uppercase;color:var(--ink-65);margin:0 0 11px}
+  .sample-card .sample-q{font-family:"Newsreader",Georgia,serif;font-size:clamp(21px,2.7vw,27px);
+    line-height:1.3;font-weight:600;margin:0 0 13px;text-wrap:pretty}
+  .sample-card .sample-meta{color:var(--ink-65);font-size:13.5px;margin:0;padding-right:38px}
+  .resume-banner{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:14px;
+    background:var(--paper);border:1.5px solid var(--ink);border-radius:var(--radius);
+    padding:var(--card-pad);margin-bottom:var(--section-gap)}
+  .resume-banner .rb-ic{width:46px;height:46px;border-radius:var(--tile-radius);border:1.5px solid var(--ink);
+    display:flex;align-items:center;justify-content:center}
+  .resume-banner .rb-text{min-width:0}
+  .resume-banner b{font-size:16.5px;display:block;line-height:1.35}
+  .resume-banner span{color:var(--ink-65);font-size:14px}
+
+  /* setup */
+  .setup-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);
+    gap:var(--section-gap);align-items:start}
+  .setup-grid>*{min-width:0}
+  .field{margin-bottom:28px}
+  .field:last-child{margin-bottom:0}
+  .field-label{font-weight:800;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;
+    margin:0 0 13px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;line-height:1.4}
+  .field-label .fnum{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:18px;
+    letter-spacing:0;text-transform:none;color:var(--ink-50)}
+  .field-label small{text-transform:none;letter-spacing:0;color:var(--ink-65);font-weight:600}
+  .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .role{position:relative;border:1.5px solid var(--ink-22);background:var(--paper);border-radius:var(--radius-sm);
+    padding:17px;text-align:left;display:flex;flex-direction:column;gap:9px;min-height:124px;min-width:0;
+    transition:border-color .16s,background .16s,color .16s,transform .16s}
+  .role .role-ic{position:relative;width:46px;height:46px;border-radius:var(--tile-radius);
+    border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;color:var(--ink);
+    transition:transform .18s,border-color .16s,color .16s}
+  .role .role-ic::after{content:"";position:absolute;inset:3px;border:1px dashed var(--ink-22);
+    border-radius:11px 11px 11px 3px;pointer-events:none}
+  .role .role-ic .icn{width:25px;height:25px}
+  .role b{font-size:15.5px;line-height:1.28}
+  .role span.blurb{color:var(--ink-65);font-size:13px;line-height:1.45}
+  .role[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .role[aria-pressed="true"] .role-ic{border-color:var(--cream);color:var(--cream);transform:rotate(-3deg) scale(1.04)}
+  .role[aria-pressed="true"] .role-ic::after{border-color:var(--cream-45)}
+  .role[aria-pressed="true"] span.blurb{color:var(--cream-82)}
+  .role[aria-pressed="true"]::after{content:"";position:absolute;top:13px;right:13px;width:23px;height:23px;
+    border-radius:50%;background:var(--cream);animation:iconPop .28s ease both;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23232946' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5 9.5 18 20 6'/%3E%3C/svg%3E") center/14px no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23232946' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5 9.5 18 20 6'/%3E%3C/svg%3E") center/14px no-repeat}
+  @keyframes iconPop{from{transform:scale(.55) rotate(-14deg)}to{transform:scale(1) rotate(0)}}
+  .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:9px}
+  .seg button{border:1.5px solid var(--ink-35);background:var(--paper);border-radius:999px;
+    padding:10px 16px;font-weight:700;color:var(--ink-80);display:inline-flex;align-items:center;
+    justify-content:center;gap:8px;min-height:48px;text-align:center;line-height:1.3;
+    transition:border-color .15s,background .15s,color .15s,transform .15s}
+  .seg button .icn{width:18px;height:18px}
+  .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .seg button[aria-pressed="true"] .icn{animation:iconPop .25s ease both}
+  .rail{position:sticky;top:20px;display:grid;gap:var(--section-gap);min-width:0}
+  .rail .card + .card{margin-top:0}
+  .sum-list{margin-top:10px}
+  .sum-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:11px 0;
+    border-bottom:1px solid var(--ink-14);font-size:14.5px}
+  .sum-row:last-of-type{border-bottom:0}
+  .sum-row span{color:var(--ink-65);display:inline-flex;align-items:center;gap:8px;min-width:0}
+  .sum-row span .icn{width:17px;height:17px}
+  .sum-row b{text-align:right;overflow-wrap:anywhere}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid var(--ink);
+    border-radius:12px;padding:13px 22px;font-weight:800;font-size:15.5px;line-height:1.3;text-align:center;
+    text-decoration:none;min-height:50px;transition:background .15s,color .15s,transform .12s,border-color .15s}
+  .btn .icn{width:19px;height:19px;transition:transform .16s}
+  .btn:active{transform:translateY(1px)}
+  .btn:disabled{opacity:.55;cursor:wait}
+  .btn-primary{background:var(--ink);color:var(--cream);width:100%}
+  .btn-ink{background:var(--paper);color:var(--ink)}
+  .btn-ghost{background:transparent;border-color:var(--ink-35);color:var(--ink)}
+  .btn-auto{width:auto}
+  .btn-block{width:100%}
+  .rail .btn{margin-top:18px}
+  .rail-note{color:var(--ink-65);font-size:13.5px;margin:14px 0 0;text-align:center}
+  .cat-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:13px;font-size:14.5px}
+  .cat-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start}
+  .cat-list .cat-ic{width:36px;height:36px;border-radius:var(--tile-radius);border:1.5px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;margin-top:-4px}
+  .cat-list .cat-ic .icn{width:19px;height:19px}
+  .cat-list span{color:var(--ink-65)}
+
+  .ai-panel{border-style:dashed}
+  .ai-panel .ai-status{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;margin:13px 0 15px}
+  .ai-panel .ai-status>.icn{margin-top:2px;width:22px;height:22px}
+  .ai-panel .ai-status p{margin:0;font-size:14px;color:var(--ink-65)}
+  .ai-panel .ai-status b{color:var(--ink)}
+  .key-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px}
+  .key-row input{min-width:0;width:100%;border:1.5px solid var(--ink-35);border-radius:12px;padding:12px 14px;
+    font-size:14.5px;background:var(--paper);color:var(--ink);min-height:50px}
+  .key-row input:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--ink-14)}
+  .key-row .btn{padding:12px 18px;font-size:14.5px}
+  .ai-note{font-size:13px;color:var(--ink-65);margin:13px 0 0;line-height:1.6}
+  .ai-msg{font-size:13.5px;border:1.5px dashed var(--ink-35);border-radius:12px;padding:12px 14px;margin-top:12px;display:none}
+  .ai-msg.show{display:block}
+  .ai-msg.ok{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+  /* interview room */
+  .room{width:min(880px,100%);margin:0 auto;min-width:0}
+  .progress-row{display:grid;grid-template-columns:minmax(0,1fr) auto;justify-content:space-between;
+    align-items:center;gap:12px;margin-bottom:13px}
+  .progress-label{font-weight:800;font-size:13px;letter-spacing:.055em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:9px;line-height:1.45;min-width:0}
+  .timer{font-variant-numeric:tabular-nums;font-weight:800;background:var(--paper);
+    border:1.5px solid var(--ink-22);border-radius:999px;padding:8px 15px;font-size:14.5px;
+    display:inline-flex;align-items:center;gap:8px;min-height:42px}
+  .timer .icn{width:17px;height:17px}
+  .timer.warn{border-color:var(--ink-50)}
+  .timer.hot{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .journey{position:relative;margin:2px 4px 24px;padding-top:2px}
+  .journey::before{content:"";position:absolute;left:10px;right:10px;top:11px;border-top:3px dotted var(--ink-35)}
+  .journey-fill{position:absolute;left:10px;top:11px;border-top:3px solid var(--ink);max-width:calc(100% - 20px)}
+  .journey-dots{position:relative;display:flex;justify-content:space-between;align-items:center;gap:4px}
+  .journey-dot{width:21px;height:21px;border-radius:50%;border:2px solid var(--ink-35);background:var(--cream);
+    display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:800;color:var(--ink-65);flex:none}
+  .journey-dot.done{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .journey-dot.current{border-color:var(--ink);color:var(--ink);transform:scale(1.14);box-shadow:0 0 0 4px var(--ink-14)}
+  .adapt-banner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:13px;align-items:start;background:var(--paper);
+    border:1.5px dashed var(--ink-35);border-radius:var(--radius-sm);padding:16px 18px;margin-bottom:22px;font-size:14.5px}
+  .adapt-banner .ab-tag{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);
+    font-size:11.5px;font-weight:800;letter-spacing:.045em;text-transform:uppercase;border-radius:999px;
+    padding:6px 12px;line-height:1.35;text-align:center}
+  .adapt-banner .ab-tag .icn{width:15px;height:15px}
+  .adapt-banner p{margin:0;color:var(--ink-80)}
+  .adapt-banner b{color:var(--ink)}
+  .interviewer{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px;margin-bottom:24px}
+  .orb{position:relative;width:66px;height:66px;border-radius:50%;display:flex;align-items:center;
+    justify-content:center;color:var(--cream);background:var(--ink)}
+  .orb .icn{width:37px;height:37px}
+  .orb::before{content:"";position:absolute;inset:4px;border:1.5px dashed var(--cream-45);border-radius:50%;opacity:.55}
+  .orb::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--ink-35);opacity:0}
+  .orb.speaking::after,.orb.listening::after{opacity:1;animation:orbPulse 1.7s ease-in-out infinite}
+  .orb.thinking::after{opacity:1;border-style:dashed;animation:orbSpin 2.6s linear infinite}
+  @keyframes orbPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.09);opacity:.3}}
+  @keyframes orbSpin{to{transform:rotate(360deg)}}
+  .interviewer b{font-size:16px;display:block;line-height:1.35}
+  .interviewer span{color:var(--ink-65);font-size:14px;display:block;line-height:1.5}
+  .question-card{position:relative;margin-top:14px}
+  .answer-card{margin-top:var(--section-gap)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:17px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);
+    font-weight:700;font-size:13px;line-height:1.35;border-radius:999px;padding:7px 13px;max-width:100%}
+  .chip .icn{width:16px;height:16px}
+  .chip.plain{background:transparent;color:var(--ink-80);border:1.5px solid var(--ink-22)}
+  .question{font-family:"Newsreader",Georgia,serif;font-size:clamp(24px,4.4vw,35px);line-height:1.3;
+    font-weight:600;margin:0 0 21px;animation:qIn .3s ease both;text-wrap:pretty;overflow-wrap:anywhere}
+  @keyframes qIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .listen-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1.5px solid var(--ink-35);
+    background:var(--paper);border-radius:999px;padding:10px 18px;font-weight:700;color:var(--ink);min-height:46px}
+  .listen-btn .icn{width:19px;height:19px}
+  .answer-label{font-weight:800;font-size:13.5px;letter-spacing:.055em;text-transform:uppercase;
+    margin:0 0 5px;display:flex;align-items:center;gap:9px;line-height:1.45}
+  .answer-sub{color:var(--ink-65);margin:0 0 15px;font-family:"Newsreader",Georgia,serif;
+    font-style:italic;font-size:17px;line-height:1.45}
+  textarea{--margin-line:40px;width:100%;min-height:clamp(178px,34vh,238px);resize:vertical;
+    border:1.5px solid var(--ink-35);border-radius:var(--radius-sm);
+    padding:8px 16px 8px calc(var(--margin-line) + 14px);font-size:16.5px;line-height:32px;
+    color:var(--ink);background-color:var(--paper);background-attachment:local;
+    background-image:
+      linear-gradient(to right,transparent 0,transparent var(--margin-line),var(--ink-22) var(--margin-line),var(--ink-22) calc(var(--margin-line) + 1.5px),transparent calc(var(--margin-line) + 1.5px)),
+      repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--ink-14) 31px,var(--ink-14) 32px)}
+  textarea::placeholder{color:var(--ink-50)}
+  textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 3px var(--ink-14)}
+  .coach{margin-top:18px;background:var(--ink-08);border:1.5px solid var(--ink-14);
+    border-radius:var(--radius-sm);padding:18px}
+  .coach-head{display:flex;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;align-items:baseline;margin-bottom:14px}
+  .coach-head b{font-size:13px;letter-spacing:.055em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
+  .coach-head b .icn{width:18px;height:18px}
+  .coach-head span{color:var(--ink-65);font-size:13px;font-variant-numeric:tabular-nums}
+  .coach-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:8px;margin-bottom:14px}
+  .coach-check{display:inline-flex;align-items:center;justify-content:flex-start;gap:8px;background:var(--paper);
+    border:1.5px solid var(--ink-22);color:var(--ink-65);border-radius:999px;padding:8px 13px;min-height:40px;
+    font-size:13px;font-weight:700;text-align:left;line-height:1.3;
+    transition:background .2s,color .2s,border-color .2s}
+  .coach-check .icn{width:17px;height:17px}
+  .coach-check.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .coach-check.on .icn{animation:iconPop .28s ease both}
+  .coach-meter{height:9px;background:var(--ink-14);border-radius:99px;overflow:hidden}
+  .coach-meter-fill{height:100%;width:0;background:var(--ink-50);border-radius:99px;transition:width .25s ease,background .25s}
+  .coach-meter-fill.good{background:var(--ink)}
+  .coach-hint{margin:12px 0 0;font-size:14px;color:var(--ink-80)}
+  .coach-hint b{color:var(--ink)}
+  .mic-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin-top:21px}
+  .mic-row.typing{grid-template-columns:minmax(0,1fr)}
+  .mic-btn{position:relative;width:68px;height:68px;border-radius:50%;border:0;background:var(--ink);color:var(--cream);
+    display:flex;align-items:center;justify-content:center;transition:background .15s,transform .15s}
+  .mic-btn::after{content:"";position:absolute;inset:6px;border:1.5px dashed var(--cream-45);border-radius:50%}
+  .mic-btn:active{transform:scale(.97)}
+  .mic-btn.recording{animation:micPulse 1.6s ease-out infinite}
+  @keyframes micPulse{0%{box-shadow:0 0 0 0 var(--ink-35)}70%{box-shadow:0 0 0 20px transparent}100%{box-shadow:0 0 0 0 transparent}}
+  .mic-btn svg{width:29px;height:29px;position:relative;z-index:1}
+  .mic-status{min-width:0}
+  .mic-status b{display:flex;align-items:center;gap:8px;font-size:15.5px;line-height:1.4}
+  .mic-status b .icn{width:18px;height:18px}
+  .mic-status span{color:var(--ink-65);font-size:13.5px;line-height:1.5}
+  .wave{display:flex;align-items:center;justify-content:center;gap:3px;height:36px;min-width:74px}
+  .wave i{width:4px;border-radius:3px;background:var(--ink-22);height:8px;display:block;flex:none}
+  .wave.on i{background:var(--ink);animation:wave 1s ease-in-out infinite}
+  @keyframes wave{0%,100%{height:8px}50%{height:30px}}
+  .notice{border-radius:12px;padding:14px 16px;font-size:14.5px;margin-top:16px;display:none;
+    border:1.5px dashed var(--ink-35);background:var(--paper);color:var(--ink-80)}
+  .notice.show{display:block}
+  .notice.info{background:var(--ink-08);border-style:solid;border-color:var(--ink-22)}
+  .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;margin-top:24px}
+  .actions .btn{width:100%;min-width:0}
+  .end-row{margin-top:15px;text-align:center;display:flex;justify-content:center;gap:6px 10px;flex-wrap:wrap}
+  .link-btn{background:none;border:0;color:var(--ink-65);font-weight:700;text-decoration:underline;
+    text-underline-offset:3px;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px}
+  .link-btn .icn{width:16px;height:16px}
+  .kbd-hint{text-align:center;color:var(--ink-65);font-size:12.5px;margin-top:14px}
+  kbd{background:var(--paper);border:1px solid var(--ink-35);border-bottom-width:2.5px;border-radius:6px;
+    padding:1px 7px;font-family:inherit;font-size:12px;font-weight:700;color:var(--ink)}
+
+  /* feedback */
+  .celebrate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--ink);
+    color:var(--cream);border-radius:var(--radius-sm);padding:18px 20px;margin-bottom:22px;font-size:15px}
+  .celebrate p{margin:0}
+  .celebrate>.icn{width:31px;height:31px;animation:trophyNudge 1.8s ease-in-out 2}
+  @keyframes trophyNudge{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg) translateY(-2px)}70%{transform:rotate(4deg)}}
+  .celebrate b{color:var(--cream)}
+  .score-head{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,34px);align-items:center}
+  .ring-wrap{position:relative;width:clamp(116px,30vw,138px);aspect-ratio:1;margin:0 auto}
+  .ring-wrap::before{content:"";position:absolute;inset:-7px;border:1.5px dashed var(--ink-22);border-radius:50%}
+  .ring-wrap svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+  .ring-num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-num b{font-family:"Newsreader",Georgia,serif;font-size:clamp(38px,9vw,46px);line-height:1;font-variant-numeric:tabular-nums}
+  .ring-num span{color:var(--ink-65);font-size:11.5px;font-weight:700;letter-spacing:.055em;text-transform:uppercase}
+  .score-head-text{min-width:0}
+  .verdict{font-family:"Newsreader",Georgia,serif;font-size:clamp(25px,4vw,31px);font-weight:600;line-height:1.22;margin:0 0 7px;text-wrap:balance}
+  .delta{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--cream);
+    font-weight:700;font-size:13.5px;line-height:1.4;border-radius:999px;padding:6px 13px;margin-bottom:12px;max-width:100%}
+  .delta .icn{width:15px;height:15px}
+  .delta.down{background:transparent;color:var(--ink-80);border:1.5px dashed var(--ink-35)}
+  .report-stamp{position:absolute;top:-8px;right:0;width:92px;height:92px;border:2px solid var(--ink);
+    border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    transform:rotate(8deg);color:var(--ink);background:color-mix(in srgb,var(--cream) 88%,var(--ink));
+    text-align:center;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;line-height:1.25;
+    box-shadow:inset 0 0 0 4px var(--cream),inset 0 0 0 5.5px var(--ink-35)}
+  .report-stamp .icn{width:20px;height:20px}
+  .quote-box{background:var(--ink-08);border-radius:var(--radius-sm);padding:18px 20px;font-size:15px;margin-top:20px}
+  .quote-box p{margin:0;overflow-wrap:anywhere}
+  .quote-box .q{font-family:"Newsreader",Georgia,serif;font-size:19px;font-style:italic;line-height:1.45}
+  .quote-box .q-note{color:var(--ink-65);font-size:14px;margin-top:8px}
+  .missed-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px}
+  .missed-row span.lbl{font-weight:800;display:inline-flex;align-items:center;gap:6px}
+  .missed-row span.lbl .icn{width:15px;height:15px}
+  .missed-chip{background:transparent;color:var(--ink-80);border:1.5px dashed var(--ink-35);
+    font-weight:700;font-size:13px;line-height:1.35;border-radius:999px;padding:5px 11px;overflow-wrap:anywhere}
+  .hit-chip{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--cream);
+    font-weight:700;font-size:13px;line-height:1.35;border-radius:999px;padding:6px 12px;overflow-wrap:anywhere}
+  .hit-chip .icn{width:13px;height:13px}
+  .bars{display:grid;gap:16px;margin-top:6px}
+  .bar-row{display:grid;grid-template-columns:minmax(170px,205px) minmax(0,1fr) 42px;gap:14px;align-items:center;font-size:14.5px}
+  .bar-row b{font-weight:700;display:flex;align-items:center;gap:9px;line-height:1.35;min-width:0}
+  .bar-row b .icn{width:19px;height:19px}
+  .bar-track{height:11px;background:var(--ink-14);border-radius:99px;overflow:hidden;min-width:0}
+  .bar-fill{height:100%;border-radius:99px;background:var(--ink);transition:width .7s ease}
+  .bar-fill.mid{background:var(--ink-65)}
+  .bar-fill.low{background:var(--ink-35)}
+  .bar-num{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+  .two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,34px)}
+  .two-col>*{min-width:0}
+  .fb-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;font-size:15px}
+  .fb-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;align-items:start;line-height:1.55}
+  .fb-list .ic{width:27px;height:27px;border-radius:10px 10px 10px 3px;display:flex;align-items:center;
+    justify-content:center;background:var(--ink);color:var(--cream)}
+  .fb-list .ic .icn{width:15px;height:15px}
+  .fb-list .weak .ic{background:transparent;color:var(--ink);border:1.5px dashed var(--ink-50)}
+  .structure-box{background:var(--ink-08);border-radius:var(--radius-sm);padding:18px;font-size:15px;margin-top:18px}
+  .tip-box{border:1.5px dashed var(--ink-35);background:var(--ink-05);border-radius:var(--radius-sm);
+    padding:18px;font-size:15.5px;transform:rotate(-.45deg);margin-top:15px}
+  .tip-box b{color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+  .tip-box b .icn{width:18px;height:18px}
+  .toggle-row{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ink-08);
+    border:1.5px solid var(--ink-22);border-radius:999px;padding:4px;width:min(430px,100%);margin:16px 0 18px}
+  .toggle-row button{border:0;background:transparent;border-radius:999px;padding:9px 12px;font-weight:700;font-size:14px;white-space:nowrap;
+    color:var(--ink-65);min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.3}
+  .toggle-row button .icn{width:16px;height:16px}
+  .toggle-row button[aria-pressed="true"]{background:var(--ink);color:var(--cream)}
+  .answer-view{font-size:15.5px;line-height:1.68;overflow-wrap:anywhere}
+  .answer-view p{margin:0 0 13px}
+  .answer-view p:last-child{margin-bottom:0}
+  .answer-view .sec-label{display:block;font-size:12px;font-weight:800;letter-spacing:.055em;
+    text-transform:uppercase;color:var(--ink-65);margin-bottom:3px}
+  .answer-view .fill-in{color:var(--ink);background:var(--ink-14);border-radius:8px;padding:2px 8px}
+  .your-answer{color:var(--ink-80);white-space:pre-wrap;word-break:break-word}
+
+  /* report + dashboard */
+  .grade{font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:21px;color:var(--ink-65);
+    font-weight:600;display:flex;align-items:center;gap:9px;line-height:1.35}
+  .grade .icn{width:21px;height:21px}
+  .qa-item{border-top:1px solid var(--ink-14);padding:17px 0;min-width:0}
+  .qa-item:first-of-type{border-top:0;padding-top:5px}
+  .qa-head{display:grid;grid-template-columns:minmax(0,1fr) auto;justify-content:space-between;gap:14px;align-items:start}
+  .qa-head b{font-size:15.5px;line-height:1.45;min-width:0}
+  .qa-head .chip{padding:3px 9px;font-size:11.5px;vertical-align:2px}
+  .qa-score{font-family:"Newsreader",Georgia,serif;font-size:23px;font-weight:700;
+    font-variant-numeric:tabular-nums;text-align:right}
+  .qa-item p{color:var(--ink-65);font-size:14.5px;margin:7px 0 0;overflow-wrap:anywhere}
+  .plan-list{list-style:none;counter-reset:plan;margin:16px 0 0;padding:0;display:grid;gap:15px}
+  .plan-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;font-size:15.5px;line-height:1.6}
+  .plan-list li::before{counter-increment:plan;content:counter(plan);width:30px;height:30px;
+    border-radius:11px 11px 11px 4px;background:var(--ink);color:var(--cream);
+    font-family:"Newsreader",Georgia,serif;font-weight:700;font-size:15px;
+    display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .weak-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:var(--section-gap)}
+  .stat{background:var(--paper);border:1.5px solid var(--ink-22);border-radius:var(--radius);padding:var(--card-pad);min-width:0}
+  .stat .stat-ic{width:42px;height:42px;border-radius:var(--tile-radius);border:1.5px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .stat .stat-ic .icn{width:22px;height:22px}
+  .stat b{font-family:"Newsreader",Georgia,serif;font-size:clamp(32px,5vw,40px);line-height:1.05;display:block;font-variant-numeric:tabular-nums}
+  .stat>span:last-child{color:var(--ink-65);font-size:12.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;display:block}
+  .past-item{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:15px;text-align:left;
+    background:var(--paper);border:1.5px solid var(--ink-22);border-radius:var(--radius-sm);
+    padding:16px 18px;margin-top:12px;transition:border-color .15s,transform .15s}
+  .past-item .past-ic{width:46px;height:46px;border-radius:var(--tile-radius);border:1.5px solid var(--ink);
+    display:flex;align-items:center;justify-content:center}
+  .past-item .past-ic .icn{width:23px;height:23px}
+  .past-item>span.past-main{min-width:0}
+  .past-item b{font-size:15.5px;display:block;line-height:1.4}
+  .past-item span.meta{color:var(--ink-65);font-size:13.5px;line-height:1.5;display:block}
+  .past-score{font-family:"Newsreader",Georgia,serif;font-size:28px;font-weight:700;
+    font-variant-numeric:tabular-nums;text-align:right;line-height:1.1}
+  .past-score small{display:block;font-family:"Public Sans",sans-serif;font-size:11px;color:var(--ink-65);
+    letter-spacing:.05em;text-transform:uppercase}
+  .empty{text-align:center;padding:clamp(34px,6vw,52px) var(--card-pad);color:var(--ink-65);border-style:dashed}
+  .empty .empty-ic{position:relative;width:68px;height:68px;border-radius:22px 22px 22px 7px;
+    border:1.5px solid var(--ink);color:var(--ink);display:flex;align-items:center;justify-content:center;margin:0 auto 17px}
+  .empty .empty-ic::after{content:"";position:absolute;inset:5px;border:1.5px dashed var(--ink-22);border-radius:17px 17px 17px 5px}
+  .empty .empty-ic .icn{width:36px;height:36px}
+  .empty b{color:var(--ink);font-size:18px;display:block;margin-bottom:7px}
+  .empty p{max-width:52ch;margin:0 auto 20px}
+  .trend-svg{width:100%;height:auto;display:block;margin-top:12px}
+  .dash-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--section-gap);align-items:start}
+  .dash-grid>*{min-width:0}
+  .dash-grid .card{margin-top:0}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (hover:hover){
+    .role:hover{border-color:var(--ink);transform:translateY(-2px)}
+    .seg button:hover{border-color:var(--ink)}
+    .btn-primary:hover{background:var(--ink-80)}
+    .btn-primary:hover .icn,.btn-ink:hover .icn{transform:translateX(2px)}
+    .btn-ink:hover{background:var(--ink-08)}
+    .btn-ghost:hover{border-color:var(--ink);background:var(--paper)}
+    .listen-btn:hover{border-color:var(--ink);background:var(--ink-08)}
+    .link-btn:hover{color:var(--ink)}
+    .past-item:hover{border-color:var(--ink);transform:translateY(-1px)}
+    .mic-btn:hover{background:var(--ink-80)}
+  }
+  @media (max-width:1024px){
+    .setup-grid{grid-template-columns:minmax(0,1fr) minmax(290px,330px)}
+    .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(270px,.92fr)}
+  }
+  @media (max-width:900px){
+    .topbar{grid-template-columns:minmax(0,1fr);gap:13px}
+    .top-right{justify-content:space-between;width:100%}
+    .setup-grid{grid-template-columns:minmax(0,1fr)}
+    .rail{position:static;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+    .rail>section:first-child{grid-row:span 2}
+    .dash-grid{grid-template-columns:minmax(0,1fr)}
+    .hero-grid{grid-template-columns:minmax(0,1fr)}
+    .card.sample-card{width:min(620px,100%)}
+  }
+  @media (max-width:760px){
+    .roles{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .rail{grid-template-columns:minmax(0,1fr)}
+    .rail>section:first-child{grid-row:auto}
+    .resume-banner{grid-template-columns:auto minmax(0,1fr)}
+    .resume-banner .btn{width:100%}
+    .resume-banner #discard-btn{grid-column:1}
+    .resume-banner #resume-btn{grid-column:2}
+  }
+  @media (max-width:680px){
+    .steps{grid-template-columns:minmax(0,1fr);gap:15px}
+    .steps::before{left:4px;right:auto;top:8px;bottom:8px;border-top:0;border-left:2px dotted var(--cream-45)}
+    .step{border-top:0;border-left:1.5px solid var(--cream-45);padding:2px 0 2px 18px}
+    .step::before{top:8px;left:-5px}
+    .two-col{grid-template-columns:minmax(0,1fr)}
+    .bar-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"label num" "track track";gap:7px 12px}
+    .bar-row b{grid-area:label}
+    .bar-track{grid-area:track}
+    .bar-num{grid-area:num}
+    .adapt-banner{grid-template-columns:minmax(0,1fr);gap:10px}
+    .adapt-banner .ab-tag{justify-self:start}
+    .mic-row{grid-template-columns:auto minmax(0,1fr)}
+    .wave{grid-column:1/-1;width:100%;min-width:0}
+    .actions{grid-template-columns:minmax(0,1fr)}
+    .room .interview-actions{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:9px}
+    .room .interview-actions.single{grid-template-columns:minmax(0,1fr)}
+    .room .interview-actions .btn{min-height:52px;padding:11px 13px}
+  }
+  @media (max-width:560px){
+    .top-right{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+    .mode-pill{justify-self:start}
+    .tabs{width:100%}
+    .tabs button{padding-inline:10px}
+    .hero-grid{border-radius:18px}
+    .card.sample-card{transform:rotate(-.35deg);box-shadow:6px 6px 0 var(--cream-45)}
+    .role{padding:15px;min-height:118px}
+    .score-head{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+    .score-head-text{text-align:center}
+    .grade{justify-content:center}
+    .report-stamp{width:78px;height:78px;top:-4px;right:-2px;font-size:9px}
+    .key-row{grid-template-columns:minmax(0,1fr)}
+    .key-row .btn{width:100%}
+    .kbd-hint{display:none}
+    .progress-row{grid-template-columns:minmax(0,1fr) auto}
+    .interviewer{gap:13px}
+    .orb{width:60px;height:60px}
+    .orb .icn{width:34px;height:34px}
+    .coach{padding:16px}
+    textarea{--margin-line:30px;padding-right:13px}
+    .celebrate{padding:17px}
+    .past-item{padding:15px;gap:12px}
+  }
+  @media (max-width:430px){
+    .brandline{font-size:14.5px}
+    .brand-ic{width:42px;height:42px}
+    .mode-pill{width:100%}
+    .tabs button{gap:6px;font-size:14.5px}
+    .tabs button .icn{width:17px;height:17px}
+    .role b{font-size:14.5px}
+    .role span.blurb{font-size:12.5px}
+    .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .seg button{padding-inline:10px}
+    .sum-row{gap:10px;font-size:14px}
+    .mic-btn{width:64px;height:64px}
+    .mic-status b{font-size:14.5px}
+    .journey-dot{width:19px;height:19px;font-size:9.5px}
+    .stat{gap:0}
+    .stat .stat-ic{width:39px;height:39px}
+    .past-item .past-ic{width:42px;height:42px}
+    .past-score{font-size:25px}
+    .toggle-row button{padding-inline:8px;font-size:14px}
+  }
+  @media (max-width:380px){
+    .roles{grid-template-columns:minmax(0,1fr);gap:10px}
+    .role{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"icon title" "icon blurb";
+      align-items:center;column-gap:14px;row-gap:3px;min-height:84px;padding:14px 42px 14px 14px}
+    .role .role-ic{grid-area:icon}
+    .role b{grid-area:title}
+    .role span.blurb{grid-area:blurb}
+    .resume-banner{grid-template-columns:minmax(0,1fr)}
+    .resume-banner .rb-ic{display:none}
+    .resume-banner #discard-btn,.resume-banner #resume-btn{grid-column:1}
+    .progress-row{grid-template-columns:minmax(0,1fr)}
+    .timer{justify-self:start}
+    .past-item{grid-template-columns:auto minmax(0,1fr)}
+    .past-score{grid-column:2;text-align:left;display:flex;align-items:baseline;gap:7px}
+    .past-score small{display:inline}
+    .room .interview-actions .btn{font-size:14px;padding-inline:9px}
+    .report-stamp{position:static;justify-self:center;margin-top:2px}
+  }
+  @media (max-width:340px){
+    .toggle-row button{font-size:12.5px;padding-inline:6px;gap:6px}
+    .toggle-row button .icn{width:14px;height:14px}
+    .brandline span.sub-line{display:none}
+    .tabs button{font-size:13.5px;padding-inline:6px}
+    .seg{grid-template-columns:minmax(0,1fr)}
+    .stat-grid{gap:10px}
+    .stat{padding:16px}
+    .stat>span:last-child{font-size:11px}
+    .coach-checks{grid-template-columns:minmax(0,1fr)}
+    .mic-row{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+    .mic-status b{justify-content:center}
+    .room .interview-actions{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-height:520px) and (min-width:560px){
+    .wrap{padding-top:12px}
+    .topbar{grid-template-columns:minmax(0,1fr) auto;margin-bottom:18px;padding-bottom:12px}
+    .top-right{display:flex;width:auto;flex-wrap:nowrap}
+    .mode-pill{width:auto}
+    .tabs{width:auto}
+    .brandline span.sub-line{display:none}
+    .hero-grid{padding:24px 30px}
+    .hero-grid .lede{margin-bottom:18px}
+    textarea{min-height:150px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .card.sample-card,.tip-box,.brand-ic,.role[aria-pressed="true"] .role-ic{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brandline"><span class="brand-ic" aria-hidden="true"><svg class="icn brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.3 4.6h15.4c.7 0 1.2.5 1.2 1.2v9.1c0 .7-.5 1.2-1.2 1.2h-7.4l-4.5 3.7v-3.7H4.3c-.7 0-1.2-.5-1.2-1.2V5.8c0-.7.5-1.2 1.2-1.2z"/><rect x="10.1" y="7" width="3.8" height="6" rx="1.9"/><path d="M8.7 10.4a3.3 3.3 0 0 0 6.6 0M12 13.7v1.3"/></svg></span>Mock interview practice <span class="sub-line">· voice or typing</span></div>
+    <div class="top-right">
+      <span class="mode-pill" id="mode-pill"><svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 3.2c.5 4.4 2.5 6.4 6.9 6.9-4.4.5-6.4 2.5-6.9 6.9-.5-4.4-2.5-6.4-6.9-6.9 4.4-.5 6.4-2.5 6.9-6.9z"/><circle cx="19" cy="17.8" r="1.15"/></svg><span id="mode-pill-text">Built-in AI engine</span></span>
+      <nav class="tabs" aria-label="Main">
+        <button type="button" id="tab-practice" aria-pressed="true"><svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M16.4 3.8a2.1 2.1 0 0 1 3 3L8 18.2 4.2 19.4 5.4 15.6z"/><path d="m14.8 5.4 3 3"/></svg>New practice</button>
+        <button type="button" id="tab-dashboard" aria-pressed="false"><svg class="icn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.2h16.4"/><path d="M5.2 16.8c3.4.2 4.6-4.7 7.8-5.2 2.4-.4 3.6-2.2 5.4-4.6" stroke-dasharray="0.1 3.1"/><circle cx="5.2" cy="16.8" r="1.6"/><circle cx="13" cy="11.6" r="1.6"/><circle cx="18.4" cy="7" r="1.6"/></svg>Dashboard</button>
+      </nav>
+    </div>
+  </div>
+  <main id="app" aria-live="polite"></main>
+</div>
+<script>
+"use strict";
+/* ============ helpers ============ */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function clamp(n,lo,hi){return Math.max(lo,Math.min(hi,n));}
+function fmtTime(sec){var m=Math.floor(sec/60),s=sec%60;return (m<10?"0":"")+m+":"+(s<10?"0":"")+s;}
+function $(id){return document.getElementById(id);}
+function reducedMotion(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+
+/* ============ icons: one hand-drawn-feeling set, same stroke everywhere ============ */
+var ICON_PATHS={
+  brand:'<path d="M4.3 4.6h15.4c.7 0 1.2.5 1.2 1.2v9.1c0 .7-.5 1.2-1.2 1.2h-7.4l-4.5 3.7v-3.7H4.3c-.7 0-1.2-.5-1.2-1.2V5.8c0-.7.5-1.2 1.2-1.2z"/><rect x="10.1" y="7" width="3.8" height="6" rx="1.9"/><path d="M8.7 10.4a3.3 3.3 0 0 0 6.6 0M12 13.7v1.3"/>',
+  android:'<path d="m7.1 5.4-1.8-2.1M16.9 5.4l1.8-2.1"/><path d="M5.2 8.2c0-1.5 3-2.7 6.8-2.7s6.8 1.2 6.8 2.7v8.3c0 1.2-1 2.2-2.2 2.2H7.4c-1.2 0-2.2-1-2.2-2.2z"/><circle cx="9.2" cy="11.2" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.2" r="1.05" fill="currentColor" stroke="none"/><path d="M9.5 15.2c1.5 1 3.5 1 5 0M3.2 11v4.6M20.8 11v4.6"/>',
+  frontend:'<rect x="3.4" y="4.4" width="17.2" height="15.2" rx="2.4"/><path d="M3.4 8.4h17.2"/><circle cx="6.5" cy="6.4" r=".85" fill="currentColor" stroke="none"/><circle cx="9.4" cy="6.4" r=".85" fill="currentColor" stroke="none"/><path d="m9.2 11.2-2.5 2.5 2.5 2.5M14.8 11.2l2.5 2.5-2.5 2.5"/>',
+  backend:'<rect x="3.6" y="3.8" width="16.8" height="6.8" rx="2.2"/><rect x="3.6" y="13.4" width="16.8" height="6.8" rx="2.2"/><circle cx="7.2" cy="7.2" r="1" fill="currentColor" stroke="none"/><circle cx="7.2" cy="16.8" r="1" fill="currentColor" stroke="none"/><path d="M11 7.2h5.8M11 16.8h5.8"/>',
+  fullstack:'<path d="m12 3.4 8.4 4.3L12 12 3.6 7.7z"/><path d="m4.2 12.1 7.8 4 7.8-4"/><path d="m4.2 16.4 7.8 4 7.8-4"/><circle cx="12" cy="7.7" r="1" fill="currentColor" stroke="none"/>',
+  dsa:'<circle cx="12" cy="4.8" r="2.5"/><circle cx="5.2" cy="19" r="2.5"/><circle cx="18.8" cy="19" r="2.5"/><circle cx="12" cy="12" r="1.15" fill="currentColor" stroke="none"/><path d="M10.8 6.9 6.7 16.8M13.2 6.9l4.1 9.9M7.7 19h8.6"/>',
+  hr:'<circle cx="8.6" cy="8.2" r="3.4"/><path d="M2.9 20c.5-3.3 2.8-5.1 5.7-5.1 1.5 0 2.8.5 3.8 1.5"/><path d="M14.2 4.2h6.1c.6 0 1 .4 1 1v5.2c0 .6-.4 1-1 1h-3.2l-2.4 2v-2h-.5c-.6 0-1-.4-1-1V5.2c0-.6.4-1 1-1z"/><path d="M16.3 7.4h2.9M16.3 9.7h1.8"/>',
+  bot:'<path d="m7.1 5.4-1.8-2.1M16.9 5.4l1.8-2.1"/><path d="M5.2 8.2c0-1.5 3-2.7 6.8-2.7s6.8 1.2 6.8 2.7v8.3c0 1.2-1 2.2-2.2 2.2H7.4c-1.2 0-2.2-1-2.2-2.2z"/><circle cx="9.2" cy="11.2" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.2" r="1.05" fill="currentColor" stroke="none"/><path d="M9.5 15.2c1.5 1 3.5 1 5 0M3.2 11v4.6M20.8 11v4.6"/>',
+  code:'<path d="m8.4 6.2-4.8 5.8 4.8 5.8M15.6 6.2l4.8 5.8-4.8 5.8M13.3 4.2l-2.6 15.6"/>',
+  server:'<rect x="3.6" y="3.8" width="16.8" height="6.8" rx="2.2"/><rect x="3.6" y="13.4" width="16.8" height="6.8" rx="2.2"/><circle cx="7.2" cy="7.2" r="1" fill="currentColor" stroke="none"/><circle cx="7.2" cy="16.8" r="1" fill="currentColor" stroke="none"/><path d="M11 7.2h5.8M11 16.8h5.8"/>',
+  layers:'<path d="m12 3.4 8.4 4.3L12 12 3.6 7.7z"/><path d="m4.2 12.1 7.8 4 7.8-4"/><path d="m4.2 16.4 7.8 4 7.8-4"/>',
+  tree:'<circle cx="12" cy="4.8" r="2.5"/><circle cx="5.2" cy="19" r="2.5"/><circle cx="18.8" cy="19" r="2.5"/><path d="M10.8 6.9 6.7 16.8M13.2 6.9l4.1 9.9M7.7 19h8.6"/>',
+  users:'<circle cx="8.6" cy="8.2" r="3.4"/><path d="M2.9 20c.5-3.3 2.8-5.1 5.7-5.1 1.5 0 2.8.5 3.8 1.5"/><path d="M14.2 4.2h6.1c.6 0 1 .4 1 1v5.2c0 .6-.4 1-1 1h-3.2l-2.4 2v-2h-.5c-.6 0-1-.4-1-1V5.2c0-.6.4-1 1-1z"/><path d="M16.3 7.4h2.9M16.3 9.7h1.8"/>',
+  interviewer:'<circle cx="12" cy="9.4" r="3.5"/><path d="M6.7 10.6a5.3 5.3 0 0 1 10.6 0"/><rect x="5.4" y="9.8" width="2.6" height="4.4" rx="1.3"/><rect x="16" y="9.8" width="2.6" height="4.4" rx="1.3"/><path d="M17.3 14.2c0 1.7-1.3 2.7-3.4 2.8"/><circle cx="13.1" cy="17.1" r=".95" fill="currentColor" stroke="none"/><path d="M5.2 20.6c.9-2.9 3.5-4.4 6.8-4.4s5.9 1.5 6.8 4.4"/>',
+  mic:'<rect x="9" y="2.6" width="6" height="11.2" rx="3"/><path d="M5.6 10.6a6.4 6.4 0 0 0 12.8 0M12 17v4.4M8.8 21.4h6.4"/>',
+  keyboard:'<rect x="2.6" y="6" width="18.8" height="12" rx="2.6"/><path d="M6 9.8h.01M10 9.8h.01M14 9.8h.01M18 9.8h.01M6 13.8h.01M18 13.8h.01"/><path d="M9.4 14.3h5.2"/>',
+  volume:'<path d="M11 5.2 6.6 9H3.2v6h3.4L11 18.8z"/><path d="M14.8 9.2a4 4 0 0 1 0 5.6M17.5 6.8a7.6 7.6 0 0 1 0 10.4"/>',
+  waveform:'<path d="M3.5 10v4M7 7v10M10.5 4.8v14.4M14 8v8M17.5 6.2v11.6M21 10v4"/>',
+  route:'<circle cx="5.2" cy="18.8" r="2.4"/><circle cx="18.8" cy="5.2" r="2.4"/><path d="M7.4 17.2c3.8-1 2.2-5 5.6-6.2 1.7-.6 2.8-1.8 3.6-3.4" stroke-dasharray="0.1 3.2"/>',
+  depth:'<path d="m12 3.6 8.2 4.2L12 12 3.8 7.8z"/><path d="m5 12.3 7 3.6 7-3.6"/><path d="M12 15.9v4.7M9.6 18.4 12 20.8l2.4-2.4"/>',
+  clock:'<circle cx="12" cy="12" r="8.7"/><path d="M12 7.4V12l3.1 2"/><path d="M12 3.3v1.6M20.7 12h-1.6M12 20.7v-1.6M3.3 12h1.6"/>',
+  check:'<path d="m4.2 12.6 5.2 5.2L19.8 6.4"/>',
+  refresh:'<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20.6 3.4v4.1h-4.1"/>',
+  arrow:'<path d="M3.8 12h15.4M13.8 6.2 19.6 12l-5.8 5.8"/>',
+  curve:'<path d="M4 5c6.5-.5 12 2.6 13.8 9.2M13.4 10.2l4.4 4.2-6 .8"/>',
+  skip:'<path d="M5.2 5.6v12.8L14 12z"/><path d="M18.4 5.6v12.8"/>',
+  pause:'<path d="M9 5v14M15 5v14"/>',
+  chart:'<path d="M4 20.2h16.4"/><path d="M5.2 16.8c3.4.2 4.6-4.7 7.8-5.2 2.4-.4 3.6-2.2 5.4-4.6" stroke-dasharray="0.1 3.1"/><circle cx="5.2" cy="16.8" r="1.6"/><circle cx="13" cy="11.6" r="1.6"/><circle cx="18.4" cy="7" r="1.6"/>',
+  target:'<circle cx="11" cy="13" r="7.8"/><circle cx="11" cy="13" r="4.3"/><circle cx="11" cy="13" r="1.15" fill="currentColor" stroke="none"/><path d="m14.2 9.8 5.6-5.6M16.4 4h3.4v3.4"/>',
+  bulb:'<path d="M9.4 18h5.2M10.4 21h3.2"/><path d="M12 3.2a5.9 5.9 0 0 1 3.4 10.7c-.7.5-1 1.2-1 2.1H9.6c0-.9-.3-1.6-1-2.1A5.9 5.9 0 0 1 12 3.2z"/><path d="M10.2 11.6c.8-1.2 2.8-1.2 3.6 0"/>',
+  sparkle:'<path d="M11.6 3.2c.5 4.4 2.5 6.4 6.9 6.9-4.4.5-6.4 2.5-6.9 6.9-.5-4.4-2.5-6.4-6.9-6.9 4.4-.5 6.4-2.5 6.9-6.9z"/><circle cx="19" cy="17.8" r="1.15"/><path d="M5 18.8h.01"/>',
+  key:'<circle cx="7.8" cy="15.8" r="4.7"/><circle cx="7.8" cy="15.8" r="1.1"/><path d="m11.2 12.4 8.2-8.2M16.2 7.4l3 3M13.7 9.9l2.2 2.2"/>',
+  history:'<path d="M4 12a8.2 8.2 0 1 1 2.4 5.9"/><path d="M3.8 7.8v4.4h4.4"/><path d="M12 8.2V12l2.9 1.9"/>',
+  flame:'<path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-2.8 1.7-4.9 3.2-6.7.4 1.2 1.1 2.1 2.1 2.7C10.5 8 11.3 5 13.6 3c-.2 2.6.8 4.2 2 5.9 1.2 1.6 2.9 3.2 2.9 5.9C18.5 18.4 15.9 21 12 21z"/><path d="M12 20.6c-1.6 0-2.7-1.1-2.7-2.7 0-1.3.9-2.2 1.7-3.1.3.7.7 1.1 1.2 1.4.1-1.2.6-2.3 1.5-3.2.1 1.4.7 2.2 1.3 3.1.5.7.9 1.3.9 2.1 0 1.5-1.7 2.4-3.9 2.4z"/>',
+  trophy:'<path d="M7.5 4h9v5.4a4.5 4.5 0 0 1-9 0z"/><path d="M7.5 5.6H4.2a3.4 3.4 0 0 0 3.6 3.4M16.5 5.6h3.3a3.4 3.4 0 0 1-3.6 3.4"/><path d="m12 6.2 1 2 2.2.3-1.6 1.6.4 2.2-2-1-2 1 .4-2.2-1.6-1.6 2.2-.3z"/><path d="M12 13.9v3.4M8.6 20.6h6.8M10.1 17.3h3.8l.7 3.3H9.4z"/>',
+  award:'<circle cx="12" cy="9" r="5.4"/><path d="m12 6.3 1 2 2.2.3-1.6 1.6.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.6 2.2-.3z"/><path d="m8.8 13.5-1.5 7 4.7-2.4 4.7 2.4-1.5-7"/>',
+  book:'<path d="M5.2 3.6h13.2v16.8H5.2z"/><path d="M8.4 3.6v16.8"/><path d="M11.2 8h4.4M11.2 11.4h4.4"/><circle cx="6.8" cy="7" r=".8" fill="currentColor" stroke="none"/><circle cx="6.8" cy="12" r=".8" fill="currentColor" stroke="none"/><circle cx="6.8" cy="17" r=".8" fill="currentColor" stroke="none"/>',
+  alert:'<path d="M12 4.2 3 19.8h18z"/><path d="M12 10v4.2M12 17.3h.01"/>',
+  download:'<path d="M12 3.8v10.8M6.8 10l5.2 5.2L17.2 10"/><path d="M4.4 20.2h15.2M4.4 16.8v3.4M19.6 16.8v3.4"/>',
+  x:'<path d="m6.2 6.2 11.6 11.6M17.8 6.2 6.2 17.8"/>',
+  message:'<path d="M4.2 4.8h15.6v10.4H12l-4.6 3.8v-3.8H4.2z"/><path d="M8 9h8M8 12h5"/>',
+  list:'<path d="M9.2 6h10.6M9.2 12h10.6M9.2 18h10.6"/><path d="m3.6 6 1.2 1.2L7 5M3.6 12l1.2 1.2L7 11M3.6 18l1.2 1.2L7 17"/>',
+  gauge:'<path d="M4.2 15.6a8.4 8.4 0 1 1 15.6 0"/><path d="M12 15.6 15.8 9.8"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/><path d="M3.6 19.6h16.8M6.4 10.2l1.2 1.2M17.6 10.2l-1.2 1.2"/>',
+  sliders:'<path d="M4.6 7h8.6M17.4 7h2M4.6 12h2.8M11.6 12h7.8M4.6 17h10.6M19.4 17h-1"/><circle cx="15.3" cy="7" r="2.1"/><circle cx="9.5" cy="12" r="2.1"/><circle cx="17.3" cy="17" r="2.1"/>',
+  person:'<circle cx="12" cy="8" r="3.9"/><path d="M4.8 20.4c.8-3.7 3.7-5.6 7.2-5.6s6.4 1.9 7.2 5.6"/>',
+  play:'<path d="M7.2 4.9v14.2L19 12z"/>',
+  tag:'<path d="M3.6 12.4V4.2h8.2l8.4 8.4-8.2 8.2z"/><circle cx="8" cy="8.6" r="1.05"/>',
+  flag:'<path d="M5.6 21V4"/><path d="M5.6 4.6c3.9-2.2 7 1.9 12.2 0v7.8c-5.2 1.9-8.3-2.2-12.2 0"/>',
+  pencil:'<path d="M4 20h16"/><path d="M16.4 3.8a2.1 2.1 0 0 1 3 3L8 18.2 4.2 19.4 5.4 15.6z"/><path d="m14.8 5.4 3 3"/>',
+  eye:'<path d="M2.9 12S6.1 5.7 12 5.7 21.1 12 21.1 12 17.9 18.3 12 18.3 2.9 12 2.9 12z"/><circle cx="12" cy="12" r="3.1"/>',
+  send:'<path d="M20.8 3.6 10.7 13.7"/><path d="M20.8 3.6 14.6 20.8l-3.9-7.1-7.1-3.9z"/>',
+  home:'<path d="m4.2 11 7.8-6.8L19.8 11"/><path d="M6.6 9.6V20h10.8V9.6"/>',
+  stop:'<rect x="6.6" y="6.6" width="10.8" height="10.8" rx="2.2"/>'
+};
+function icon(name,cls){
+  return '<svg class="icn'+(cls?" "+cls:"")+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(ICON_PATHS[name]||ICON_PATHS.message)+'</svg>';
+}
+
+/* ============ roles + question bank ============ */
+var ROLES=[
+ {id:"android",name:"Android Developer",icon:"android",blurb:"Kotlin, Compose, architecture"},
+ {id:"frontend",name:"Frontend Developer",icon:"frontend",blurb:"HTML, CSS, JavaScript, React"},
+ {id:"backend",name:"Backend Developer",icon:"backend",blurb:"APIs, databases, scaling"},
+ {id:"fullstack",name:"Full-Stack Developer",icon:"fullstack",blurb:"End to end, front to back"},
+ {id:"dsa",name:"CSE / DSA",icon:"dsa",blurb:"Algorithms & data structures"},
+ {id:"hr",name:"HR / Behavioural",icon:"hr",blurb:"STAR stories & soft skills"}
+];
+var BANK={
+android:[
+[1,"Activity lifecycle","Explain the Android Activity lifecycle. What happens when the user rotates the screen or presses Home?",["oncreate","onstart","onresume","onpause","onstop","ondestroy","state","recreate"]],
+[1,"Jetpack Compose state","In Jetpack Compose, what is state, and how does recomposition work when state changes?",["state","recomposition","remember","mutableState","ui","update","compose"]],
+[1,"Kotlin basics","Why do Android developers prefer Kotlin over Java? Name a few Kotlin features you use often.",["null safety","coroutine","data class","extension","concise","lambda"]],
+[2,"MVVM architecture","Explain MVVM in an Android app. What belongs in the View, the ViewModel, and the Model or Repository?",["viewmodel","view","repository","livedata","stateflow","ui state","separation"]],
+[2,"Coroutines","How do Kotlin coroutines help with network calls? Explain dispatchers and structured concurrency.",["coroutine","dispatcher","io","main","suspend","scope","cancel","thread"]],
+[2,"Local storage","When would you use Room, DataStore, or a plain file for local storage in an Android app?",["room","datastore","database","preferences","offline","cache","entity"]],
+[2,"Lists & performance","Your app has a list of 1,000 items and scrolling feels slow. How do you find and fix the problem?",["lazycolumn","recyclerview","profiling","recomposition","image","pagination","key"]],
+[3,"Memory leaks","What causes a memory leak in Android, and how would you detect and fix one in production?",["leak","context","reference","lifecycle","profiler","leakcanary","collect"]],
+[3,"Offline-first sync","Design an offline-first feature: the user edits data with no internet, and it must sync later without losing anything.",["offline","queue","workmanager","sync","conflict","retry","room","server"]],
+[3,"Networking & errors","How do you structure API calls with Retrofit so that loading, success, and error states are handled cleanly?",["retrofit","repository","result","error","loading","sealed","retry","timeout"]],
+[3,"Background work","When should you use WorkManager instead of a coroutine or a foreground service?",["workmanager","background","constraint","battery","deferrable","foreground service","periodic"]],
+[2,"Testing","How do you test an Android feature? What do you unit test, and what do you leave to UI tests?",["unit test","viewmodel","fake","mock","ui test","compose test","coverage"]]
+],
+frontend:[
+[1,"Semantic HTML","Why does semantic HTML matter? Give examples of elements you use instead of plain divs.",["semantic","accessibility","seo","header","nav","main","screen reader","meaning"]],
+[1,"Flexbox vs Grid","When do you reach for Flexbox and when for CSS Grid? Explain with a layout example.",["flexbox","grid","row","column","two-dimensional","align","layout","gap"]],
+[1,"JavaScript closures","What is a closure in JavaScript? Give a practical example from real code.",["closure","scope","function","variable","remember","private","callback"]],
+[2,"React state","In React, how do you decide what goes in local state, what is lifted up, and what belongs in a global store?",["state","props","lift","context","store","rerender","component"]],
+[2,"Event loop","Explain the JavaScript event loop. Why can a long synchronous task freeze the page?",["event loop","call stack","queue","async","promise","blocking","render"]],
+[2,"Responsive design","How do you make a page work well from a small phone to a wide desktop without duplicating code?",["responsive","media query","breakpoint","fluid","mobile","viewport","grid"]],
+[2,"API data & errors","A page fetches data from an API. How do you handle loading, empty, and error states well?",["loading","error","empty","fetch","retry","skeleton","state"]],
+[3,"Web performance","A landing page loads slowly on mobile data. Walk me through how you would measure and improve it.",["lighthouse","bundle","image","lazy","cache","compress","critical","measure"]],
+[3,"Accessibility","How do you make a custom dropdown or modal fully usable with a keyboard and screen reader?",["keyboard","focus","aria","screen reader","tab","escape","label"]],
+[3,"Security basics","What is cross-site scripting (XSS), and how do you prevent it in a frontend app?",["xss","escape","sanitize","input","script","content security","react"]],
+[2,"Forms & validation","How do you build a long form with good validation that does not frustrate the user?",["validation","error message","inline","submit","required","feedback","accessibility"]],
+[3,"State management","Compare Context, Redux-style stores, and server-state libraries. When is each the right tool?",["context","redux","cache","server state","store","rerender","query"]]
+],
+backend:[
+[1,"REST APIs","What makes an API RESTful? How do you name endpoints and choose HTTP methods and status codes?",["rest","resource","get","post","status code","endpoint","stateless"]],
+[1,"Databases & indexes","What is a database index, and why can it make reads faster but writes slower?",["index","query","read","write","table","search","b-tree"]],
+[1,"Authentication","Explain how login with a JWT works, from password check to protecting a route.",["jwt","token","password","hash","header","expire","verify","session"]],
+[2,"SQL vs NoSQL","When would you choose a relational database over a document database like MongoDB?",["relational","schema","join","transaction","document","scale","consistency"]],
+[2,"Caching","Where can caching help a backend, and what problems can stale cache cause?",["cache","redis","ttl","invalidate","stale","memory","hit"]],
+[2,"Transactions","What is a database transaction? Explain ACID with a money-transfer example.",["transaction","atomic","consistent","isolated","durable","rollback","commit"]],
+[2,"API design","How do you design an API so other developers enjoy using it — errors, pagination, versioning?",["pagination","error","version","documentation","consistent","limit","response"]],
+[3,"Scaling","Your API suddenly gets 100 times more traffic. What breaks first, and how do you scale it?",["load balancer","horizontal","database","cache","queue","stateless","bottleneck"]],
+[3,"Queues & async jobs","When should work move to a background queue instead of happening inside the request?",["queue","worker","async","retry","email","job","delay"]],
+[3,"Security","Name the main backend security risks you defend against, and how.",["sql injection","hash","rate limit","validation","https","authorization","input"]],
+[3,"Rate limiting","Design rate limiting for a public API. How do you keep it fair and hard to bypass?",["rate limit","token bucket","ip","user","window","429","redis"]],
+[2,"Logging & debugging","A production bug happens only sometimes. How do your logs and monitoring help you find it?",["log","monitor","error","trace","alert","request id","metrics"]]
+],
+fullstack:[
+[1,"End-to-end feature","Walk me through building a feature end to end — from the database table to the button the user taps.",["database","api","frontend","schema","endpoint","ui","test"]],
+[1,"Auth flow","Explain a full login flow across frontend and backend, including where the token lives.",["login","token","cookie","hash","session","header","expire"]],
+[1,"Choosing a stack","How do you choose a tech stack for a small product that must launch in one month?",["stack","speed","familiar","cost","scale","team","maintain"]],
+[2,"Database schema design","Design the schema for a small shop: users, products, orders, and order items. What are the relationships?",["table","foreign key","relationship","order","product","user","normalize"]],
+[2,"API contract","How do frontend and backend agree on an API contract so they can work in parallel?",["contract","schema","mock","types","endpoint","response","documentation"]],
+[2,"Deployment","How do you deploy a full-stack app so a bad release can be rolled back quickly?",["deploy","ci","rollback","environment","build","version","monitor"]],
+[2,"File uploads","Users upload profile photos. How do you handle validation, storage, and serving them safely?",["upload","validate","storage","size","type","cdn","resize"]],
+[3,"Real-time features","Add live chat or live notifications to an app. What changes on the frontend and backend?",["websocket","real-time","event","connection","scale","fallback","polling"]],
+[3,"Performance end to end","A dashboard page feels slow. How do you find whether the problem is frontend, API, or database?",["profile","query","network","render","cache","measure","bottleneck"]],
+[3,"Security end to end","Where do security checks belong in a full-stack app, and why is frontend-only validation not enough?",["validation","server","authorization","input","token","trust","escape"]],
+[3,"Scaling a product","Your app grows from 100 to 100,000 users. What do you change first, and what do you leave alone?",["scale","database","cache","load","bottleneck","cost","measure"]],
+[2,"Testing strategy","What is your testing strategy across frontend, API, and database for a small team?",["unit","integration","end to end","api test","coverage","critical","mock"]]
+],
+dsa:[
+[1,"Arrays vs linked lists","Compare arrays and linked lists: access, insertion, deletion, and memory.",["array","linked list","index","insert","delete","memory","o(1)","o(n)"]],
+[1,"Hash maps","How does a hash map work, and what happens when two keys collide?",["hash","key","bucket","collision","o(1)","average","resize"]],
+[1,"Binary search","Explain binary search. When can you use it, and what is its time complexity?",["sorted","mid","half","o(log n)","search","range","compare"]],
+[2,"Sorting algorithms","Compare quicksort and merge sort: complexity, stability, and when you would pick each.",["quicksort","merge sort","o(n log n)","stable","pivot","memory","divide"]],
+[2,"Stack & queue","Where are stacks and queues used in real software? Give one strong example of each.",["stack","queue","lifo","fifo","undo","bfs","push","pop"]],
+[2,"Recursion","Explain recursion with an example. What is a base case, and what goes wrong without one?",["recursion","base case","stack","call","smaller","overflow","return"]],
+[2,"BFS vs DFS","When do you use breadth-first search and when depth-first search on a graph or tree?",["bfs","dfs","queue","stack","level","shortest","visited"]],
+[3,"Dynamic programming","What makes a problem suitable for dynamic programming? Walk through one example.",["dynamic programming","subproblem","overlap","memoization","table","optimal","state"]],
+[3,"Sliding window","Explain the sliding window technique. Which kind of problem does it solve well?",["sliding window","subarray","two pointers","o(n)","expand","shrink","sum"]],
+[3,"Trees","What is a binary search tree, and how can it degrade to a linked list? How do balanced trees fix that?",["binary search tree","balanced","height","o(log n)","insert","rotate","sorted"]],
+[3,"Shortest path","How does Dijkstra's algorithm find the shortest path, and when does it fail?",["dijkstra","graph","weight","priority queue","distance","negative","visited"]],
+[2,"Big-O analysis","How do you analyse the time and space complexity of a piece of code you have never seen?",["big-o","loop","nested","input size","space","worst","growth"]]
+],
+hr:[
+[1,"Tell me about yourself","Tell me about yourself — who you are, what you have built, and what you want next.",["student","developer","project","skill","goal","built","experience"]],
+[1,"Strengths & weakness","What is your biggest strength, and one weakness you are actively working on?",["strength","weakness","improve","example","learn","practice","honest"]],
+[1,"Why this role","Why do you want this role, and why should we hire you over other candidates?",["role","company","skill","project","fit","learn","contribute"]],
+[2,"Team conflict","Tell me about a time you disagreed with a teammate. How did you handle it?",["situation","task","action","result","listen","discuss","respect","team"]],
+[2,"Tight deadline","Describe a time you had to deliver something under a tight deadline. What did you do?",["deadline","priority","plan","situation","action","result","deliver"]],
+[2,"Failure & learning","Tell me about a project or exam that went badly. What did you learn from it?",["failure","mistake","learn","situation","action","result","change"]],
+[2,"Difficult bug","Tell me about the hardest bug you have fixed. How did you find the root cause?",["bug","debug","situation","action","result","test","root cause"]],
+[3,"Leadership","Tell me about a time you led a team or took ownership when nobody else would.",["lead","team","responsibility","situation","action","result","decision"]],
+[3,"Receiving feedback","Tell me about critical feedback you received. How did you respond, and what changed?",["feedback","listen","improve","situation","action","result","change"]],
+[3,"Working under pressure","How do you stay effective when several urgent things land on you at once?",["pressure","priority","calm","plan","communicate","deadline","focus"]],
+[2,"Career goals","Where do you want to be in three years, and how does this role fit that path?",["goal","learn","grow","skill","role","plan","future"]],
+[3,"Proudest project","Walk me through the project you are most proud of — your role, the hard parts, and the outcome.",["project","built","challenge","result","users","learn","role"]]
+]
+};
+
+var LEVELS=["Fresher","Junior","Mid-level"];
+var DIFFS=[{v:1,name:"Easy"},{v:2,name:"Medium"},{v:3,name:"Hard"}];
+var CATEGORIES=[
+ {id:"relevance",icon:"target",name:"Relevance / Technical"},
+ {id:"structure",icon:"route",name:"Structure"},
+ {id:"communication",icon:"waveform",name:"Communication"},
+ {id:"depth",icon:"depth",name:"Depth / Example"},
+ {id:"confidence",icon:"gauge",name:"Confidence / Fluency"}
+];
+
+/* ============ answer analysis (built-in smart engine) ============ */
+var FILLERS=["um","uh","erm","like","actually","basically","literally","you know","sort of","kind of","i mean"];
+var HEDGES=["maybe","probably","perhaps","i think","just","really","very","stuff","things","somehow"];
+var CONNECTORS=["first","second","then","next","after that","finally","because","so that","however","for example","for instance","as a result","in my project","when i","in the end","on the other hand","therefore","specifically"];
+var EXAMPLE_MARKERS=["for example","for instance","in my project","when i","one time","specifically","i built","i used","we built","in our","last semester","during my","in my app","in my internship"];
+var RESULT_MARKERS=["result","in the end","finally","outcome","delivered","learned","improved","impact","users","faster","reduced","increased","worked","solved","shipped","published","passed","selected"];
+var MENTION_TERMS=["kotlin","jetpack compose","compose","room","retrofit","workmanager","coroutine","coroutines","mvvm","viewmodel","livedata","stateflow","firebase","react","javascript","typescript","html","css","node","express","sql","mysql","postgresql","mongodb","redis","docker","git","github","api","rest","jwt","redux","context","tailwind","next.js","vue","angular","java","python","c++","data structure","algorithm","binary search","hash map","recursion","dynamic programming","star","teamwork","deadline","internship","portfolio","play store","vercel"];
+function countPhrase(text,phrase){
+  var t=" "+text+" ",p=" "+phrase+" ",n=0,i=0;
+  while(true){i=t.indexOf(p,i);if(i<0)break;n++;i+=p.length-1;}
+  return n;
+}
+function analyseAnswer(question,answer){
+  var raw=(answer||"").trim();
+  var lower=" "+raw.toLowerCase().replace(/[^a-z0-9'() ]+/g," ")+" ";
+  var words=raw?raw.split(/\s+/).filter(Boolean):[];
+  var wc=words.length;
+  var sentences=raw.split(/[.!?]+/).map(function(s){return s.trim();}).filter(function(s){return s.split(/\s+/).length>=3;});
+  var fillers=0;FILLERS.forEach(function(f){fillers+=countPhrase(lower.trim(),f);});
+  var hedges=0;HEDGES.forEach(function(h){hedges+=countPhrase(lower.trim(),h);});
+  var connectors=0;CONNECTORS.forEach(function(c){if(lower.indexOf(" "+c+" ")>=0)connectors++;});
+  var hasExample=EXAMPLE_MARKERS.some(function(m){return lower.indexOf(m)>=0;});
+  var hasResult=RESULT_MARKERS.some(function(m){return lower.indexOf(m)>=0;});
+  var hits=[],missed=[];
+  (question&&question.keywords||[]).forEach(function(k){
+    if(lower.indexOf(k.toLowerCase())>=0)hits.push(k);else missed.push(k);
+  });
+  var mentions=MENTION_TERMS.filter(function(t){return lower.indexOf(t)>=0;});
+  return {raw:raw,lower:lower,wc:wc,sentences:sentences,sc:Math.max(sentences.length,wc>0?1:0),
+    fillers:fillers,hedges:hedges,connectors:connectors,hasExample:hasExample,hasResult:hasResult,
+    hits:hits,missed:missed,mentions:mentions,hasNumber:/\d/.test(raw),
+    uniqueRatio:wc?new Set(words.map(function(w){return w.toLowerCase().replace(/[^a-z0-9]/g,"");})).size/wc:0};
+}
+function scoreAnswer(question,answer,roleId){
+  var a=analyseAnswer(question,answer);
+  var wc=a.wc,sc=a.sc,avgSent=sc?wc/sc:0;
+  var hitRatio=question.keywords&&question.keywords.length?a.hits.length/question.keywords.length:0;
+  var relevance=14+hitRatio*72+Math.min(wc/70,1)*12;
+  if(wc<10)relevance=Math.min(relevance,26);
+  if(wc<25)relevance=Math.min(relevance,48);
+  var structure=[0,26,46,63,75,83,88][Math.min(sc,6)]+Math.min(a.connectors*4,14);
+  if(avgSent>38)structure-=12;
+  if(roleId==="hr"){
+    var star=0;
+    if(/situation|when i|one time|during/.test(a.lower))star++;
+    if(/my task|i was responsible|my role|i had to|goal was/.test(a.lower))star++;
+    if(/i decided|i did|i built|i talked|i planned|i fixed|i started/.test(a.lower))star++;
+    if(/result|in the end|finally|outcome|delivered|learned|improved/.test(a.lower))star++;
+    structure=structure*0.55+star*11;
+  }
+  if(wc<15)structure=Math.min(structure,34);
+  var fillerRatio=wc?a.fillers/wc:0;
+  var communication=90-fillerRatio*420-Math.max(0,0.55-a.uniqueRatio)*40;
+  if(avgSent>34)communication-=10;
+  if(avgSent>0&&avgSent<6)communication-=12;
+  if(wc<15)communication=Math.min(communication,44);
+  else if(wc<35)communication=Math.min(communication,64);
+  var depth;
+  if(wc<=5)depth=6;else if(wc<=20)depth=22;else if(wc<=40)depth=40;
+  else if(wc<=65)depth=56;else if(wc<=95)depth=70;else if(wc<=140)depth=82;
+  else if(wc<=200)depth=88;else depth=84;
+  if(a.hasExample)depth+=9;
+  if(a.hasResult)depth+=4;
+  if(a.hasNumber)depth+=4;
+  depth+=hitRatio*8;
+  if(wc<25)depth=Math.min(depth,36);
+  var confidence=52+Math.min(wc/110,1)*38-fillerRatio*260-a.hedges*2.2;
+  if(wc<12)confidence=Math.min(confidence,32);
+  else if(wc<30)confidence=Math.min(confidence,52);
+  if(wc>260)confidence-=8;
+  var scores={
+    relevance:Math.round(clamp(relevance,3,97)),
+    structure:Math.round(clamp(structure,3,97)),
+    communication:Math.round(clamp(communication,3,97)),
+    depth:Math.round(clamp(depth,3,97)),
+    confidence:Math.round(clamp(confidence,3,97))
+  };
+  var overall=Math.round(scores.relevance*0.30+scores.structure*0.20+scores.communication*0.18+scores.depth*0.18+scores.confidence*0.14);
+  var good=[],weak=[];
+  if(a.hits.length>=3)good.push("You covered the key points: "+a.hits.slice(0,4).join(", ")+".");
+  else if(a.hits.length>=1)good.push("You mentioned "+a.hits.join(", ")+" — a start on the core idea.");
+  if(a.connectors>=3)good.push("Clear flow — you signposted your answer ("+a.connectors+" linking phrases).");
+  if(a.hasExample)good.push("You gave a concrete example, which interviewers trust far more than theory.");
+  if(a.hasResult)good.push("You mentioned an outcome or result — that is what separates a story from a claim.");
+  if(wc>=70&&wc<=200)good.push("Good length ("+wc+" words) — detailed without rambling.");
+  if(a.fillers===0&&wc>=30)good.push("Clean delivery — no filler words detected.");
+  if(sc>=4)good.push("Well broken into "+sc+" clear sentences.");
+  if(!good.length)good.push("You attempted the question — now build the answer out with structure and an example.");
+  if(wc<35)weak.push("Too short ("+wc+" words). Aim for 80–150 words: point, explanation, example, close.");
+  if(a.missed.length>=3)weak.push("Missing key ideas for this question: "+a.missed.slice(0,4).join(", ")+".");
+  if(!a.hasExample&&wc>=20)weak.push("No real example. Add one from a project, class, or your own practice.");
+  if(!a.hasResult&&wc>=40)weak.push("No result or impact. End with what happened because of your work.");
+  if(a.fillers>=3)weak.push(a.fillers+" filler words (um / like / actually…). Pause silently instead — it sounds confident.");
+  if(a.connectors<=1&&wc>=35)weak.push("Hard to follow the order. Use signposts: first, then, because, for example, finally.");
+  if(a.hedges>=4)weak.push("Hedging words (maybe, I think, just) weaken your answer. State it plainly.");
+  if(avgSent>34)weak.push("Very long sentences. Shorter sentences are easier to follow out loud.");
+  if(roleId==="hr"&&scores.structure<60)weak.push("Use STAR: Situation → Task → Action → Result.");
+  if(!weak.length)weak.push("Strong answer. Polish: end with one crisp closing line that ties back to the role.");
+  var weakest=CATEGORIES.slice().sort(function(x,y){return scores[x.id]-scores[y.id];})[0].id;
+  var tips={
+    relevance:"Before answering, silently list 3 key terms for this topic, then make sure all 3 appear in your answer.",
+    structure:"Use the 4-beat frame: one-line answer → how it works → example → closing line. Practise saying the frame out loud.",
+    communication:"Record yourself once. Every time you hear a filler, replace it with a silent pause — pauses read as confidence.",
+    depth:"Keep a bank of 4–5 project stories ready. Almost any question can end with “…for example, in my project I…”.",
+    confidence:"Answer in 90 seconds, out loud, standing up. Fluency comes from reps, not from reading more theory."
+  };
+  var structureHint;
+  if(roleId==="hr"){
+    structureHint="STAR frame — Situation: set the scene in 1–2 lines. Task: your responsibility. Action: what YOU did, step by step. Result: outcome + what you learned.";
+  }else{
+    var kw=(question.keywords||[]).slice(0,3).join(", ");
+    structureHint="Strong frame for “"+question.topic+"” — 1) One-line definition or position. 2) How it works, covering "+kw+". 3) A concrete example from your project or studies. 4) One trade-off or closing line.";
+  }
+  /* quote the user's own strongest phrase back to them */
+  var quote="",quoteNote="";
+  if(a.sentences.length){
+    var best=a.sentences.slice().sort(function(x,y){
+      var kx=a.hits.filter(function(h){return x.toLowerCase().indexOf(h)>=0;}).length;
+      var ky=a.hits.filter(function(h){return y.toLowerCase().indexOf(h)>=0;}).length;
+      return (ky*20+y.length)-(kx*20+x.length);
+    })[0];
+    quote=best.length>180?best.slice(0,180).trim()+"…":best;
+    if(a.hits.length>=2)quoteNote="This is your strongest line — it names the ideas the interviewer is listening for. Lead with lines like this.";
+    else if(wc<35)quoteNote="This is nearly your whole answer. The idea is there — it needs the explanation and example built around it.";
+    else quoteNote="Notice this line carries your answer. A stronger version (below) rebuilds the answer around it.";
+  }
+  return {scores:scores,overall:overall,good:good.slice(0,4),weak:weak.slice(0,4),
+          tip:tips[weakest],structureHint:structureHint,wordCount:wc,fillers:a.fillers,
+          hits:a.hits,missed:a.missed,mentions:a.mentions,quote:quote,quoteNote:quoteNote,
+          stronger:buildStrongerVersion(question,answer,roleId,a)};
+}
+/* Rebuild THEIR answer: keep their sentences, reorder into a strong frame,
+   mark the gaps they still need to fill instead of inventing content. */
+function buildStrongerVersion(question,answer,roleId,a){
+  a=a||analyseAnswer(question,answer);
+  var sents=a.sentences.slice();
+  function isExample(s){var l=s.toLowerCase();return EXAMPLE_MARKERS.some(function(m){return l.indexOf(m)>=0;});}
+  function isResult(s){var l=s.toLowerCase();return RESULT_MARKERS.some(function(m){return l.indexOf(m)>=0;})&&!isExample(s);}
+  var example=sents.filter(isExample)[0]||"";
+  var result=sents.filter(isResult)[0]||"";
+  var rest=sents.filter(function(s){return s!==example&&s!==result;});
+  var opening=rest.shift()||"";
+  var detail=rest.join(". ");
+  if(detail)detail=detail.replace(/\.*$/,"")+".";
+  function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s;}
+  function punct(s){return /[.!?]$/.test(s)?s:s+".";}
+  var missedTop=a.missed.slice(0,3);
+  var sections=[];
+  if(roleId==="hr"){
+    sections.push({label:"Situation",text:opening?punct(cap(opening)):"",fill:opening?"":"Set the scene in 1–2 lines: where, when, and what was at stake."});
+    sections.push({label:"Task",text:detail&&detail.length<220?detail:"",fill:detail&&detail.length<220?"":"Say what YOU were responsible for — not the whole team."});
+    sections.push({label:"Action",text:example?punct(cap(example)):(detail.length>=220?detail:""),fill:(example||detail.length>=220)?"":"Walk through what you actually did, step by step: “First I…, then I…”."});
+    sections.push({label:"Result",text:result?punct(cap(result)):"",fill:result?"":"Close with the outcome and one thing you learned."});
+  }else{
+    sections.push({label:"Opening — your main point",text:opening?punct(cap(opening)):"",fill:opening?"":"Start with a one-line answer about "+question.topic+" before any detail."});
+    sections.push({label:"How it works",text:detail,fill:detail?(missedTop.length?"Weave in the missing key points: "+missedTop.join(", ")+".":""):"Explain the mechanism, covering: "+(question.keywords||[]).slice(0,4).join(", ")+"."});
+    sections.push({label:"Your example",text:example?punct(cap(example)):"",fill:example?"":"Add one real example: “For example, in my project I…” — project, class, or practice all count."});
+    var exampleHasResult=example&&RESULT_MARKERS.some(function(m){return example.toLowerCase().indexOf(m)>=0;});
+    sections.push({label:"Close — result or trade-off",text:result?punct(cap(result)):"",fill:result?"":(exampleHasResult?"Your example already lands the result — end right there. A clean stop sounds confident.":"End with the impact or one honest trade-off, then stop. A clean stop sounds confident.")});
+  }
+  return sections;
+}
+/* Answer-aware follow-up: probes what they said, or what they skipped. */
+function prettyTerm(t){
+  var map={io:"Dispatchers.IO",main:"Dispatchers.Main",api:"API",rest:"REST",jwt:"JWT",sql:"SQL",css:"CSS",html:"HTML",mvvm:"MVVM",room:"Room",kotlin:"Kotlin",react:"React",javascript:"JavaScript",typescript:"TypeScript",node:"Node.js",git:"Git",github:"GitHub",firebase:"Firebase",redis:"Redis",docker:"Docker",retrofit:"Retrofit",workmanager:"WorkManager",viewmodel:"ViewModel",livedata:"LiveData",stateflow:"StateFlow",coroutine:"coroutines",coroutines:"coroutines",compose:"Compose","jetpack compose":"Jetpack Compose",datastore:"DataStore",redux:"Redux",vercel:"Vercel","play store":"the Play Store"};
+  return map[t]||t;
+}
+function buildFollowup(question,rec){
+  var mentions=(rec.mentions||[]).filter(function(m){
+    return (question.keywords||[]).indexOf(m)<0;
+  });
+  var text,why;
+  if(rec.overall<50&&rec.missed&&rec.missed.length>=2){
+    text="Let's build this up together. You didn't mention "+prettyTerm(rec.missed[0])+" or "+prettyTerm(rec.missed[1])+" — how do those fit into "+question.topic.toLowerCase()+"? Even a partial answer helps.";
+    why="Supportive step: this follow-up targets the exact key points your answer missed.";
+  }else if(mentions.length){
+    var m=mentions[0];
+    text="You mentioned "+prettyTerm(m)+" — tell me about a real time you used it. What did you build or fix with it, what went well, and what would you do differently now?";
+    why="This follow-up is based on your own answer — you brought up "+prettyTerm(m)+", so a real interviewer would dig into it.";
+  }else if(rec.hits&&rec.hits.length){
+    text="You mentioned "+prettyTerm(rec.hits[0])+". Can you give a real example — from a project, your studies, or your own practice — where "+prettyTerm(rec.hits[0])+" actually mattered? Walk me through what you did and what happened.";
+    why="This follow-up picks up "+prettyTerm(rec.hits[0])+" from your answer and asks for proof, like a real interviewer.";
+  }else{
+    text="Can you give a real example — from a project, your studies, or your own practice — that shows this in action? Walk me through what you did and what happened.";
+    why="Examples are where weak answers become strong ones — this follow-up gives you that chance.";
+  }
+  return {difficulty:question.difficulty,topic:question.topic+" · follow-up",isFollowup:true,
+          text:text,keywords:question.keywords,why:why};
+}
+function verdictFor(score){
+  if(score>=85)return "Excellent — interview-ready answer.";
+  if(score>=72)return "Strong answer. Small polish left.";
+  if(score>=58)return "Decent start — structure will lift this fast.";
+  if(score>=42)return "Getting there. Needs depth and order.";
+  return "Weak answer — retry it with the frame below.";
+}
+function gradeFor(score){
+  if(score>=85)return "A · Interview ready";
+  if(score>=72)return "B · Strong";
+  if(score>=58)return "C · Developing";
+  if(score>=42)return "D · Needs practice";
+  return "E · Keep practising";
+}
+/* live coaching while typing / speaking */
+function coachState(question,answer){
+  var a=analyseAnswer(question,answer);
+  var checks=[
+    {id:"opening",label:"Opening",on:a.wc>=10},
+    {id:"detail",label:"Detail",on:a.wc>=45||a.hits.length>=2&&a.wc>=30},
+    {id:"example",label:"Example",on:a.hasExample},
+    {id:"result",label:"Result",on:a.hasResult}
+  ];
+  var hint;
+  if(a.wc===0)hint="<b>Start with your main point</b> in one line — detail comes after.";
+  else if(a.wc<25)hint="Good start. <b>Keep going</b> — explain how it works, step by step.";
+  else if(a.fillers>=3)hint="<b>"+a.fillers+" filler words</b> so far. A silent pause sounds more confident than “um” or “like”.";
+  else if(!checks[1].on)hint="Add <b>detail</b>: name the key ideas"+(a.missed.length?" — try "+a.missed.slice(0,2).join(" and "):"")+".";
+  else if(!a.hasExample)hint="Now <b>add a real example</b> — “For example, in my project I…”";
+  else if(!a.hasResult)hint="Nearly there — <b>mention the result</b>: what improved, shipped, or what you learned.";
+  else if(a.wc>190)hint="Strong content, but <b>tighten it</b> — interview answers land best at 80–150 words.";
+  else hint="<b>That is a complete answer shape.</b> Read it once, then submit when ready.";
+  return {wc:a.wc,fillers:a.fillers,checks:checks,hint:hint,
+          meterPct:clamp(a.wc/150*100,0,100),meterGood:a.wc>=70&&a.wc<=175};
+}
+
+/* ============ optional connected AI (user's own Gemini key) ============
+   The key lives only in this tab's memory — never saved to disk or storage,
+   and sent only to Google's Gemini API. Any error falls back to the
+   built-in engine so the interview never breaks. */
+var ai={key:"",connected:false};
+function geminiCall(prompt,timeoutMs){
+  return new Promise(function(resolve,reject){
+    if(!ai.key){reject(new Error("no-key"));return;}
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var timer=setTimeout(function(){if(ctrl)ctrl.abort();reject(new Error("timeout"));},timeoutMs||15000);
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-goog-api-key":ai.key},
+      body:JSON.stringify({contents:[{parts:[{text:prompt}]}],
+        generationConfig:{temperature:0.6,maxOutputTokens:1400}}),
+      signal:ctrl?ctrl.signal:undefined
+    }).then(function(res){
+      clearTimeout(timer);
+      if(!res.ok)throw new Error("http-"+res.status);
+      return res.json();
+    }).then(function(data){
+      var text="";
+      try{text=data.candidates[0].content.parts.map(function(p){return p.text||"";}).join("");}catch(e){}
+      if(!text)throw new Error("empty");
+      resolve(text);
+    }).catch(function(err){clearTimeout(timer);reject(err);});
+  });
+}
+function parseJSONLoose(text){
+  var t=String(text).replace(/```json|```/g,"").trim();
+  var start=Math.min.apply(null,[t.indexOf("{"),t.indexOf("[")].filter(function(i){return i>=0;}));
+  if(!isFinite(start))throw new Error("no-json");
+  var end=Math.max(t.lastIndexOf("}"),t.lastIndexOf("]"));
+  return JSON.parse(t.slice(start,end+1));
+}
+function aiGenerateQuestions(cfg){
+  var prompt="You are an expert interviewer. Create "+(cfg.count+4)+" mock interview questions for a "+cfg.level+
+    " "+roleName(cfg.role)+" candidate. Mix difficulties: about a third easy (1), a third medium (2), a third hard (3), centred near difficulty "+cfg.difficulty+
+    ". Reply with ONLY a JSON array, no markdown. Each item: {\"difficulty\":1,\"topic\":\"short topic\",\"text\":\"the question\",\"keywords\":[\"5-8 lowercase key terms a strong answer should mention\"]}";
+  return geminiCall(prompt,18000).then(function(text){
+    var arr=parseJSONLoose(text);
+    if(!Array.isArray(arr)||arr.length<cfg.count)throw new Error("bad-questions");
+    return arr.filter(function(q){return q&&q.text&&q.topic;}).map(function(q){
+      return {difficulty:clamp(parseInt(q.difficulty,10)||cfg.difficulty,1,3),
+              topic:String(q.topic).slice(0,60),text:String(q.text),
+              keywords:Array.isArray(q.keywords)?q.keywords.map(function(k){return String(k).toLowerCase();}).slice(0,8):[],
+              isFollowup:false,aiGenerated:true};
+    });
+  });
+}
+function aiScoreAnswer(question,answer,roleId){
+  var prompt="You are a kind but honest interview coach scoring a mock interview answer for a "+roleName(roleId)+" role.\n"+
+    "Question ("+question.topic+"): "+question.text+"\nCandidate answer: "+answer+"\n"+
+    "Score each 0-100: relevance, structure, communication, depth, confidence. Be calibrated: a short vague answer scores under 45, a structured answer with a real example scores over 80.\n"+
+    "Reply with ONLY JSON, no markdown: {\"scores\":{\"relevance\":0,\"structure\":0,\"communication\":0,\"depth\":0,\"confidence\":0},"+
+    "\"good\":[\"2-3 specific strengths referencing their words\"],\"weak\":[\"2-3 specific fixes\"],"+
+    "\"tip\":\"one clear tip\",\"strongerVersion\":\"their answer rewritten stronger, keeping their content and facts, 90-150 words, plain text\"}";
+  return geminiCall(prompt,20000).then(function(text){
+    var d=parseJSONLoose(text);
+    if(!d||!d.scores)throw new Error("bad-feedback");
+    var scores={};
+    CATEGORIES.forEach(function(c){
+      var v=parseInt(d.scores[c.id],10);
+      if(isNaN(v))throw new Error("bad-score");
+      scores[c.id]=Math.round(clamp(v,3,97));
+    });
+    return {scores:scores,
+      good:Array.isArray(d.good)?d.good.map(String).slice(0,4):[],
+      weak:Array.isArray(d.weak)?d.weak.map(String).slice(0,4):[],
+      tip:String(d.tip||""),
+      strongerText:String(d.strongerVersion||"")};
+  });
+}
+
+/* ============ state (history saved in this browser via localStorage; nothing leaves the device) ============ */
+var config={role:"android",level:"Fresher",difficulty:2,count:5,mode:"voice"};
+var session=null;          /* active / paused interview */
+var HISTORY_KEY="interviewai.sessions.v1";
+function loadPastSessions(){
+  try{
+    var raw=window.localStorage.getItem(HISTORY_KEY);
+    if(!raw)return [];
+    var arr=JSON.parse(raw);
+    if(!Array.isArray(arr))return [];
+    return arr.filter(function(x){return x&&Array.isArray(x.records);}).map(function(x){
+      x.startedAt=new Date(x.startedAt);
+      if(isNaN(x.startedAt.getTime()))x.startedAt=new Date();
+      x.saved=true;
+      return x;
+    }).slice(0,50);
+  }catch(e){return [];}
+}
+function savePastSessions(){
+  try{window.localStorage.setItem(HISTORY_KEY,JSON.stringify(pastSessions.slice(0,50)));}catch(e){}
+}
+var pastSessions=loadPastSessions();  /* finished sessions, restored from localStorage */
+var view="setup";
+var timerId=null, recog=null, recording=false, finalTranscript="";
+var aiMsg={kind:"",text:""};
+
+function roleName(id){var r=ROLES.filter(function(x){return x.id===id;})[0];return r?r.name:id;}
+function roleIcon(id){var r=ROLES.filter(function(x){return x.id===id;})[0];return r?r.icon:"message";}
+function diffName(v){var d=DIFFS.filter(function(x){return x.v===v;})[0];return d?d.name:"";}
+function setTabs(){
+  $("tab-practice").setAttribute("aria-pressed",view==="setup"?"true":"false");
+  $("tab-dashboard").setAttribute("aria-pressed",view==="dashboard"?"true":"false");
+  var inSession=(view==="interview"||view==="feedback");
+  $("tab-practice").disabled=inSession;
+  $("tab-dashboard").disabled=inSession;
+  var pill=$("mode-pill");
+  pill.classList.toggle("connected",ai.connected);
+  $("mode-pill-text").textContent=ai.connected?"Connected AI · Gemini":"Built-in AI engine";
+}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function stopRecog(){
+  if(recog){try{recog.onend=null;recog.stop();}catch(e){} recog=null;}
+  recording=false;
+}
+function bankQuestions(roleId){
+  return (BANK[roleId]||[]).map(function(q){
+    return {difficulty:q[0],topic:q[1],text:q[2],keywords:q[3],isFollowup:false};
+  });
+}
+function sampleQuestion(){
+  var qs=bankQuestions(config.role).filter(function(q){return q.difficulty===config.difficulty;});
+  if(!qs.length)qs=bankQuestions(config.role);
+  return qs[0];
+}
+
+/* ============ setup screen ============ */
+function segHTML(field,options,current){
+  return '<div class="seg" role="group" aria-label="'+field+'">'+options.map(function(o){
+    var val=o.v!==undefined?o.v:o, label=o.name||o;
+    return '<button type="button" data-field="'+field+'" data-value="'+esc(val)+'" aria-pressed="'+(String(current)===String(val))+'">'+(o.icon?icon(o.icon):"")+esc(label)+'</button>';
+  }).join("")+'</div>';
+}
+function aiPanelHTML(){
+  return '<section class="card ai-panel'+(ai.connected?" connected":"")+'" id="ai-panel" aria-label="Connect real AI (optional)">'
+  +'<h2>'+icon("key")+'Connect real AI <span class="sub">(optional)</span></h2>'
+  +'<div class="ai-status">'+icon(ai.connected?"check":"sparkle")+'<p>'
+  +(ai.connected
+    ? '<b>Connected AI is on.</b> Gemini writes your questions and feedback. If it ever fails, the built-in engine takes over instantly.'
+    : '<b>Built-in AI engine is on.</b> Everything works right now — adaptive questions, coaching and feedback, no key needed.')
+  +'</p></div>'
+  +(ai.connected
+    ? '<button type="button" class="btn btn-ghost btn-block" id="ai-remove">'+icon("x")+'Disconnect and remove my key</button>'
+    : '<div class="key-row"><label class="sr-only" for="ai-key">Your Gemini API key</label>'
+      +'<input type="password" id="ai-key" placeholder="Gemini API key" autocomplete="off" spellcheck="false">'
+      +'<button type="button" class="btn btn-ink" id="ai-connect">'+icon("key")+'Connect</button></div>')
+  +'<div class="ai-msg'+(aiMsg.text?" show "+aiMsg.kind:"")+'" id="ai-msg" role="status">'+esc(aiMsg.text)+'</div>'
+  +'<p class="ai-note">Want live AI questions and feedback? Paste <b>your own</b> free Gemini API key from Google AI Studio. '
+  +'Your key is kept only in this tab&rsquo;s memory (refreshing the page removes it), is never saved or sent anywhere except Google&rsquo;s API, and you can remove it any time. '
+  +'No key? No problem — the built-in engine above is fully featured.</p>'
+  +'</section>';
+}
+function renderSetup(){
+  view="setup";stopTimer();stopRecog();setTabs();document.body.setAttribute("data-role",config.role);
+  var roleCards=ROLES.map(function(r){
+    return '<button type="button" class="role" data-role="'+r.id+'" aria-pressed="'+(config.role===r.id)+'">'
+      +'<span class="role-ic" aria-hidden="true">'+icon(r.icon)+'</span><b>'+esc(r.name)+'</b><span class="blurb">'+esc(r.blurb)+'</span></button>';
+  }).join("");
+  var sample=sampleQuestion();
+  var resumeHTML="";
+  if(session&&!session.saved&&session.currentQ){
+    var done=session.records.filter(function(r){return !r.question.isFollowup;}).length;
+    resumeHTML='<div class="resume-banner" role="status"><span class="rb-ic" aria-hidden="true">'+icon("history")+'</span><div class="rb-text">'
+      +'<b>Interview in progress — pick up where you left off</b>'
+      +'<span>'+esc(roleName(session.role))+' · question '+(done+1)+' of '+session.total
+      +(session.draft?' · your draft answer is saved in this tab':"")+'</span></div>'
+      +'<button type="button" class="btn btn-ghost btn-auto" id="discard-btn">'+icon("x")+'Discard</button>'
+      +'<button type="button" class="btn btn-primary btn-auto" id="resume-btn">'+icon("play")+'Resume interview</button></div>';
+  }
+  $("app").innerHTML=
+  resumeHTML
+  +'<div class="hero-grid"><div>'
+  +'<h1>Practise like it&rsquo;s <em>real</em>.</h1>'
+  +'<p class="lede">Pick a role, answer out loud like you would to a person, and get honest feedback after every answer — what worked, what to fix, and a stronger way to say it.</p>'
+  +'<div class="steps">'
+  +'<div class="step"><b><span class="num">01</span>'+icon("sliders")+'Set up</b><p>Pick a role and level. The questions get harder or gentler as you go.</p></div>'
+  +'<div class="step"><b><span class="num">02</span>'+icon("mic")+'Answer</b><p>Speak or type, whichever feels natural. A quiet checklist keeps you on track.</p></div>'
+  +'<div class="step"><b><span class="num">03</span>'+icon("chart")+'Improve</b><p>See your score, read a stronger version of your answer, then retry it.</p></div>'
+  +'</div></div>'
+  +'<section class="card sample-card" aria-label="Sample question preview">'
+  +'<p class="sample-label">'+icon("message","sm")+'One you might get</p>'
+  +'<p class="sample-q" id="sample-q">'+esc(sample.text)+'</p>'
+  +'<p class="sample-meta" id="sample-meta">'+esc(roleName(config.role))+' · '+esc(sample.topic)+' · '+esc(diffName(config.difficulty))+'</p>'
+  +'<span class="sample-arrow" aria-hidden="true">'+icon("curve")+'</span>'
+  +'</section></div>'
+  +'<div class="setup-grid"><div>'
+  +'<section class="card" aria-label="Interview setup">'
+  +'<div class="field"><p class="field-label"><span class="fnum">01</span>Role</p><div class="roles">'+roleCards+'</div></div>'
+  +'<div class="field"><p class="field-label"><span class="fnum">02</span>Your level</p>'+segHTML("level",LEVELS,config.level)+'</div>'
+  +'<div class="field"><p class="field-label"><span class="fnum">03</span>Starting difficulty <small>the AI adapts from here</small></p>'+segHTML("difficulty",DIFFS,config.difficulty)+'</div>'
+  +'<div class="field"><p class="field-label"><span class="fnum">04</span>Questions</p>'+segHTML("count",[{v:5,name:"5 · Quick"},{v:10,name:"10 · Full"}],config.count)+'</div>'
+  +'<div class="field"><p class="field-label"><span class="fnum">05</span>Answer mode <small>you can always edit the text</small></p>'
+  +segHTML("mode",[{v:"voice",name:"Voice",icon:"mic"},{v:"typing",name:"Typing",icon:"keyboard"}],config.mode)+'</div>'
+  +'</section></div>'
+  +'<aside class="rail"><section class="card" aria-label="Session summary">'
+  +'<h2>'+icon("book")+'Your session</h2><p class="sub">One question at a time, feedback after each answer.</p>'
+  +'<div class="sum-list">'
+  +'<div class="sum-row"><span>'+icon("users")+'Role</span><b id="sum-role">'+esc(roleName(config.role))+'</b></div>'
+  +'<div class="sum-row"><span>'+icon("flag")+'Level</span><b id="sum-level">'+esc(config.level)+'</b></div>'
+  +'<div class="sum-row"><span>'+icon("gauge")+'Difficulty</span><b id="sum-diff">'+esc(diffName(config.difficulty))+' · adaptive</b></div>'
+  +'<div class="sum-row"><span>'+icon("list")+'Questions</span><b id="sum-count">'+config.count+'</b></div>'
+  +'<div class="sum-row"><span>'+icon("mic")+'Mode</span><b id="sum-mode">'+(config.mode==="voice"?"Voice":"Typing")+'</b></div>'
+  +'<div class="sum-row"><span>'+icon("sparkle")+'AI engine</span><b id="sum-ai">'+(ai.connected?"Connected · Gemini":"Built-in")+'</b></div>'
+  +'</div>'
+  +'<button type="button" class="btn btn-primary" id="start-btn">'+icon("play")+'Start interview</button>'
+  +'<p class="rail-note">No sign-up, nothing to install. Take your time — you can retry any answer and watch the score move.</p>'
+  +'</section>'
+  +aiPanelHTML()
+  +'<section class="card" aria-label="How you are scored">'
+  +'<h2>'+icon("target")+'How each answer is scored</h2>'
+  +'<ul class="cat-list">'
+  +'<li><span class="cat-ic" aria-hidden="true">'+icon("target")+'</span><div><b>Relevance / Technical</b> <span>— did you cover the key ideas?</span></div></li>'
+  +'<li><span class="cat-ic" aria-hidden="true">'+icon("route")+'</span><div><b>Structure</b> <span>— clear beginning, middle, end?</span></div></li>'
+  +'<li><span class="cat-ic" aria-hidden="true">'+icon("waveform")+'</span><div><b>Communication</b> <span>— clarity and filler words</span></div></li>'
+  +'<li><span class="cat-ic" aria-hidden="true">'+icon("depth")+'</span><div><b>Depth / Example</b> <span>— real detail, not just theory</span></div></li>'
+  +'<li><span class="cat-ic" aria-hidden="true">'+icon("gauge")+'</span><div><b>Confidence / Fluency</b> <span>— steady, complete delivery</span></div></li>'
+  +'</ul></section></aside></div>';
+
+  function refreshSample(){
+    var s=sampleQuestion();
+    $("sample-q").textContent=s.text;
+    $("sample-meta").textContent=roleName(config.role)+" · "+s.topic+" · "+diffName(config.difficulty);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".role[data-role]"),function(btn){
+    btn.addEventListener("click",function(){
+      config.role=btn.getAttribute("data-role");document.body.setAttribute("data-role",config.role);
+      Array.prototype.forEach.call(document.querySelectorAll(".role[data-role]"),function(b){
+        b.setAttribute("aria-pressed",b===btn?"true":"false");
+      });
+      $("sum-role").textContent=roleName(config.role);
+      refreshSample();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-field]"),function(btn){
+    btn.addEventListener("click",function(){
+      var f=btn.getAttribute("data-field"),v=btn.getAttribute("data-value");
+      if(f==="difficulty"||f==="count")v=parseInt(v,10);
+      config[f]=v;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-field="'+f+'"]'),function(b){
+        b.setAttribute("aria-pressed",b===btn?"true":"false");
+      });
+      $("sum-level").textContent=config.level;
+      $("sum-diff").textContent=diffName(config.difficulty)+" · adaptive";
+      $("sum-count").textContent=config.count;
+      $("sum-mode").textContent=config.mode==="voice"?"Voice":"Typing";
+      refreshSample();
+    });
+  });
+  $("start-btn").addEventListener("click",function(){startSession(null);});
+  var rb=$("resume-btn");
+  if(rb)rb.addEventListener("click",function(){renderQuestion(session.currentQ,session.draft||"");});
+  var db=$("discard-btn");
+  if(db)db.addEventListener("click",function(){session=null;renderSetup();});
+  wireAiPanel();
+  window.scrollTo(0,0);
+}
+function wireAiPanel(){
+  var connect=$("ai-connect"),remove=$("ai-remove");
+  if(connect)connect.addEventListener("click",function(){
+    var key=$("ai-key").value.trim();
+    if(key.length<20){
+      aiMsg={kind:"err",text:"That key looks too short. Paste the full Gemini API key from Google AI Studio (it usually starts with “AIza”), or just continue with the built-in engine — everything still works."};
+      renderSetup();return;
+    }
+    connect.disabled=true;connect.textContent="Connecting…";
+    ai.key=key;
+    geminiCall("Reply with exactly: OK",12000).then(function(){
+      ai.connected=true;
+      aiMsg={kind:"ok",text:"Connected. Gemini will now write your questions and feedback, with the built-in engine as instant backup."};
+      renderSetup();
+    }).catch(function(err){
+      ai.key="";ai.connected=false;
+      aiMsg={kind:"err",text:"Could not connect ("+(err&&err.message?err.message:"network error")+"). Check the key is a valid Gemini API key and your internet is on, then try again — or continue with the built-in engine, which needs no key."};
+      renderSetup();
+    });
+  });
+  if(remove)remove.addEventListener("click",function(){
+    ai.key="";ai.connected=false;
+    aiMsg={kind:"ok",text:"Disconnected. Your key has been removed from this tab, and the built-in AI engine is back on."};
+    renderSetup();
+  });
+}
+
+/* ============ session engine (adaptive) ============ */
+function newSession(cfg,pool,focusLabel){
+  return {
+    role:cfg.role,level:cfg.level,difficulty:cfg.difficulty,mode:cfg.mode,
+    total:cfg.count,pool:shuffle(pool),asked:{},records:[],startedAt:new Date(),
+    targetDiff:cfg.difficulty,currentQ:null,followupFor:null,retryRecord:null,
+    followupDone:{},saved:false,draft:"",adaptNote:null,focusLabel:focusLabel||"",
+    aiQuestions:pool.some(function(q){return q.aiGenerated;})
+  };
+}
+function pickNextQuestion(){
+  var s=session;
+  var available=s.pool.filter(function(q){return !s.asked[q.topic+"|"+q.text];});
+  if(!available.length)return null;
+  var tiers=[0,1,2];
+  for(var t=0;t<tiers.length;t++){
+    var tier=available.filter(function(q){return Math.abs(q.difficulty-s.targetDiff)===tiers[t];});
+    if(tier.length){
+      /* weak-area sessions: prefer focus topics first */
+      if(s.focusTopics&&s.focusTopics.length){
+        var focused=tier.filter(function(q){return s.focusTopics.indexOf(q.topic)>=0;});
+        if(focused.length)tier=focused;
+      }
+      var q=tier[Math.floor(Math.random()*tier.length)];
+      s.asked[q.topic+"|"+q.text]=true;
+      return q;
+    }
+  }
+  return null;
+}
+function mainAnswered(){
+  return session.records.filter(function(r){return !r.question.isFollowup;}).length;
+}
+function startSession(focus){
+  var cfg=focus?focus.cfg:config;
+  var btn=$("start-btn");
+  function begin(pool){
+    session=newSession(cfg,pool,focus?focus.label:"");
+    if(focus&&focus.topics)session.focusTopics=focus.topics;
+    session.adaptNote=focus
+      ? {title:"Targeted practice",text:"These questions aim at your weak areas from the last report. Same scoring, sharper focus."}
+      : {title:"AI adapting",text:"Starting at "+diffName(cfg.difficulty).toLowerCase()+" difficulty. Strong answers take you deeper; thin answers get support, not punishment."};
+    session.currentQ=pickNextQuestion();
+    renderQuestion(session.currentQ,"");
+  }
+  if(ai.connected&&!focus){
+    if(btn){btn.disabled=true;btn.textContent="AI is preparing your questions…";}
+    aiGenerateQuestions(cfg).then(function(pool){begin(pool);}).catch(function(){
+      aiMsg={kind:"err",text:"Connected AI could not prepare questions just now, so this session uses the built-in question bank. Scoring will still try Gemini first."};
+      begin(bankQuestions(cfg.role));
+    });
+  }else{
+    begin(bankQuestions(cfg.role));
+  }
+}
+/* adapt difficulty after a main-question answer; returns the note to show */
+function adaptAfter(score){
+  var s=session,old=s.targetDiff;
+  if(score>=78){
+    s.targetDiff=clamp(s.targetDiff+1,1,3);
+    return {title:"AI adapting · going deeper",
+      text:s.targetDiff>old
+        ? "Strong answer ("+score+"). Stepping up to "+diffName(s.targetDiff).toLowerCase()+" — let's see how deep this goes."
+        : "Strong answer ("+score+"). You're at the top level already — staying with hard questions."};
+  }
+  if(score<45){
+    s.targetDiff=clamp(s.targetDiff-1,1,3);
+    return {title:"AI adapting · building up",
+      text:s.targetDiff<old
+        ? "That one was thin ("+score+"), so we're stepping down to "+diffName(s.targetDiff).toLowerCase()+" to rebuild momentum. You've got this."
+        : "That one was thin ("+score+"). Staying at this level — use the coaching checklist and give an example this time."};
+  }
+  return {title:"AI adapting · steady",
+    text:"Solid ("+score+"). Holding at "+diffName(s.targetDiff).toLowerCase()+" difficulty — one more answer like that and we go deeper."};
+}
+var ENCOURAGEMENTS=[
+  "Nice — keep that energy for this one.",
+  "You're settling in. Trust your structure: point, detail, example, close.",
+  "Half the battle is starting the answer well. Lead with your main point.",
+  "Real interviewers love examples. Keep one ready.",
+  "Steady pace. Breathe, then answer."
+];
+
+/* ============ interview room ============ */
+var micSVG=icon("mic");
+var stopSVG=icon("stop");
+var speakerSVG=icon("volume");
+
+function setOrbState(state,label){
+  var orb=$("orb"),st=$("orb-state");
+  if(orb)orb.className="orb"+(state?" "+state:"");
+  if(st&&label)st.textContent=label;
+}
+function renderQuestion(q,prefill){
+  view="interview";setTabs();stopRecog();document.body.setAttribute("data-role",session.role);
+  session.currentQ=q;
+  var isFollow=q.isFollowup;
+  var isRetry=!!session.retryRecord;
+  var done=mainAnswered();
+  var label=isFollow?"Follow-up question":(isRetry?"Retry · Question "+done+" of "+session.total:"Question "+(done+1)+" of "+session.total);
+  var journeyDots="";
+  for(var ji=0;ji<session.total;ji++){
+    var jcls=ji<done?" done":(ji===done&&!isFollow&&!isRetry?" current":"");
+    journeyDots+='<span class="journey-dot'+jcls+'">'+(ji<done?"✓":(ji+1))+'</span>';
+  }
+  var waveBars="";for(var i=0;i<22;i++)waveBars+='<i style="animation-delay:'+(i*0.06).toFixed(2)+'s"></i>';
+  var voiceMode=session.mode==="voice";
+  var adaptHTML="";
+  if(session.adaptNote&&!isRetry){
+    adaptHTML='<div class="adapt-banner"><span class="ab-tag">'+icon("sparkle")+esc(session.adaptNote.title)+'</span><p>'+esc(session.adaptNote.text)+'</p></div>';
+    session.adaptNote=null;
+  }else if(q.why){
+    adaptHTML='<div class="adapt-banner"><span class="ab-tag">'+icon("message")+'AI follow-up</span><p>'+esc(q.why)+'</p></div>';
+  }
+  $("app").innerHTML=
+  '<div class="room">'
+  +'<div class="progress-row"><span class="progress-label">'+icon("list")+esc(label)+(session.focusLabel?' · '+esc(session.focusLabel):"")+'</span>'
+  +'<span class="timer" id="timer-wrap" aria-label="Time on this question">'+icon("clock")+'<span id="timer">00:00</span></span></div>'
+  +'<div class="journey" role="progressbar" aria-valuemin="0" aria-valuemax="'+session.total+'" aria-valuenow="'+done+'" aria-label="Interview progress: '+done+' of '+session.total+' questions answered"><span class="journey-fill" style="width:calc('+(session.total>1?(done/(session.total-1)*100):100)+'% - 20px)"></span><div class="journey-dots" aria-hidden="true">'+journeyDots+'</div></div>'
+  +adaptHTML
+  +'<div class="interviewer"><div class="orb" id="orb" aria-hidden="true">'+icon("interviewer","lg")+'</div>'
+  +'<div><b>Your interviewer</b><span id="orb-state">'+(isFollow?"One more thing on that answer…":"Ready when you are — take a breath, then begin.")+'</span></div></div>'
+  +'<section class="card question-card" aria-label="Question">'
+  +'<div class="chips"><span class="chip">'+icon(roleIcon(session.role))+esc(roleName(session.role))+'</span>'
+  +'<span class="chip plain">'+icon("tag")+esc(q.topic)+'</span>'
+  +'<span class="chip plain">'+icon("gauge")+esc(diffName(q.difficulty))+' · '+esc(session.level)+'</span>'
+  +(q.aiGenerated?'<span class="chip plain">'+icon("sparkle")+'AI-written question</span>':"")+'</div>'
+  +'<p class="question">'+esc(q.text)+'</p>'
+  +'<button type="button" class="listen-btn" id="listen-btn">'+speakerSVG+' Listen to the question</button>'
+  +'</section>'
+  +'<section class="card answer-card" aria-label="Your answer">'
+  +'<p class="answer-label">'+icon(voiceMode?"mic":"keyboard")+(voiceMode?"Your answer — speak, then edit if needed":"Your answer")+'</p>'
+  +'<p class="answer-sub">Take your time. Say it like you would say it to a person.</p>'
+  +'<label class="sr-only" for="answer">Type or edit your answer</label>'
+  +'<textarea id="answer" placeholder="'+(voiceMode?"Tap the mic and speak — your words will appear here. You can also type.":"Type your answer here. Aim for 80–150 words: point, explanation, example, close.")+'">'+esc(prefill||"")+'</textarea>'
+  +'<div class="coach" aria-label="Live coaching">'
+  +'<div class="coach-head"><b>'+icon("bulb")+'Live coaching</b><span id="coach-meta">0 words · ideal 80–150</span></div>'
+  +'<div class="coach-checks" id="coach-checks"></div>'
+  +'<div class="coach-meter" aria-hidden="true"><div class="coach-meter-fill" id="coach-meter"></div></div>'
+  +'<p class="coach-hint" id="coach-hint"></p>'
+  +'</div>'
+  +'<div class="mic-row'+(voiceMode?"":" typing")+'">'
+  +(voiceMode
+    ? '<button type="button" class="mic-btn" id="mic-btn" aria-label="Start voice recording">'+micSVG+'</button>'
+      +'<div class="mic-status"><b id="mic-title">'+icon("mic")+'Tap the mic to answer by voice</b><span id="mic-sub">Speak naturally. Tap again to stop, then edit the text before submitting.</span></div>'
+      +'<div class="wave" id="wave" aria-hidden="true">'+waveBars+'</div>'
+    : '<div class="mic-status"><b>'+icon("keyboard")+'Typing mode</b><span>Write like you would speak it in the room — full sentences score better.</span></div>')
+  +'</div>'
+  +'<div class="notice warn" id="notice" role="alert"></div>'
+  +'<div class="actions interview-actions'+(isFollow||isRetry?" single":"")+'">'
+  +(isFollow||isRetry?"":'<button type="button" class="btn btn-ghost" id="skip-btn">'+icon("skip")+'Skip</button>')
+  +'<button type="button" class="btn btn-primary" id="submit-btn">'+icon("send")+'Submit &amp; get feedback</button>'
+  +'</div>'
+  +'<p class="kbd-hint">Shortcut: <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to submit</p>'
+  +'<div class="end-row">'
+  +'<button type="button" class="link-btn" id="pause-btn">'+icon("pause")+'Pause — come back to this session</button>'
+  +'<button type="button" class="link-btn danger" id="end-btn">'+icon("x")+'End session and discard</button>'
+  +'</div>'
+  +'</section></div>';
+
+  var ta=$("answer");
+  function updateCoach(){
+    session.draft=ta.value;
+    var c=coachState(q,ta.value);
+    var checkIcons={opening:"flag",detail:"route",example:"book",result:"target"};
+    $("coach-checks").innerHTML=c.checks.map(function(ch){
+      return '<span class="coach-check'+(ch.on?" on":"")+'">'+icon(ch.on?"check":(checkIcons[ch.id]||"check"))+esc(ch.label)+'</span>';
+    }).join("");
+    $("coach-meta").textContent=c.wc+(c.wc===1?" word":" words")+" · ideal 80–150"+(c.fillers?" · "+c.fillers+" filler"+(c.fillers===1?"":"s"):"");
+    var meter=$("coach-meter");
+    meter.style.width=c.meterPct+"%";
+    meter.className="coach-meter-fill"+(c.meterGood?" good":"");
+    $("coach-hint").innerHTML=c.hint;
+  }
+  ta.addEventListener("input",updateCoach);updateCoach();
+
+  stopTimer();
+  var started=Date.now();
+  session.questionStartedAt=started;
+  timerId=setInterval(function(){
+    var el=$("timer");if(!el){stopTimer();return;}
+    var elapsed=Math.floor((Date.now()-started)/1000);
+    el.textContent=fmtTime(elapsed);
+    var wrap=$("timer-wrap");
+    if(wrap)wrap.className="timer"+(elapsed>=150?" hot":(elapsed>=90?" warn":""));
+  },500);
+
+  $("listen-btn").addEventListener("click",function(){
+    if(!("speechSynthesis" in window)){showNotice("This browser cannot read the question aloud. The question is written above — read it and answer when ready.","warn");return;}
+    try{
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(q.text);u.rate=0.96;u.lang="en-US";
+      u.onstart=function(){setOrbState("speaking","Asking the question…");};
+      u.onend=function(){setOrbState("","Your turn — answer when ready.");};
+      u.onerror=function(){setOrbState("","Your turn — answer when ready.");};
+      window.speechSynthesis.speak(u);
+    }catch(e){showNotice("Voice playback failed in this browser. The question is written above.","warn");}
+  });
+  if(voiceMode)$("mic-btn").addEventListener("click",toggleMic);
+  var skip=$("skip-btn");
+  if(skip)skip.addEventListener("click",skipQuestion);
+  $("submit-btn").addEventListener("click",submitAnswer);
+  $("pause-btn").addEventListener("click",function(){
+    stopRecog();stopTimer();
+    if("speechSynthesis" in window)window.speechSynthesis.cancel();
+    session.draft=ta.value;
+    renderSetup();
+  });
+  $("end-btn").addEventListener("click",function(){
+    if("speechSynthesis" in window)window.speechSynthesis.cancel();
+    session=null;renderSetup();
+  });
+  window.scrollTo(0,0);
+  if(!voiceMode)ta.focus();
+}
+function showNotice(msg,kind){
+  var n=$("notice");if(!n)return;
+  n.textContent=msg;n.className="notice show "+(kind||"warn");
+}
+function toggleMic(){
+  if(recording){stopRecog();setMicUI(false,"Recording stopped","Edit your answer above, then submit when ready.");setOrbState("","Got it — edit or submit when ready.");return;}
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    showNotice("Voice input is not supported in this browser (Chrome works best). No problem — type your answer in the box above instead.","warn");
+    $("answer").focus();return;
+  }
+  var ta=$("answer");
+  finalTranscript=ta.value.trim()?ta.value.trim()+" ":"";
+  try{recog=new SR();}catch(e){
+    showNotice("Voice input could not start here. Type your answer in the box above instead.","warn");return;
+  }
+  recog.lang="en-US";recog.continuous=true;recog.interimResults=true;
+  recog.onresult=function(ev){
+    var interim="";
+    for(var i=ev.resultIndex;i<ev.results.length;i++){
+      var r=ev.results[i];
+      if(r.isFinal)finalTranscript+=r[0].transcript.trim()+" ";
+      else interim+=r[0].transcript;
+    }
+    ta.value=(finalTranscript+interim).trim();
+    ta.dispatchEvent(new Event("input"));
+  };
+  recog.onerror=function(ev){
+    recording=false;setMicUI(false,"Mic stopped","You can type or edit your answer above.");setOrbState("","Your turn — type or try the mic again.");
+    if(ev.error==="not-allowed"||ev.error==="service-not-allowed"){
+      showNotice("Microphone permission was blocked. Allow mic access in your browser settings, or simply type your answer above — typing scores the same.","warn");
+    }else if(ev.error==="no-speech"){
+      showNotice("No speech was heard. Tap the mic and try again, or type your answer above.","warn");
+    }else if(ev.error!=="aborted"){
+      showNotice("Voice input hit a problem ("+ev.error+"). Type your answer above instead — nothing is lost.","warn");
+    }
+  };
+  recog.onend=function(){
+    if(recording){recording=false;setMicUI(false,"Recording stopped","Edit your answer above, then submit when ready.");setOrbState("","Got it — edit or submit when ready.");}
+  };
+  try{
+    recog.start();recording=true;
+    setMicUI(true,"Listening… speak now","Tap the mic again to stop. Your words appear in the box above, with live coaching.");
+    setOrbState("listening","Listening to your answer…");
+  }catch(e){
+    showNotice("Voice input could not start here. Type your answer in the box above instead.","warn");
+  }
+}
+function setMicUI(on,title,sub){
+  var btn=$("mic-btn");if(!btn)return;
+  btn.classList.toggle("recording",on);
+  btn.innerHTML=on?stopSVG:micSVG;
+  btn.setAttribute("aria-label",on?"Stop voice recording":"Start voice recording");
+  var w=$("wave");if(w)w.classList.toggle("on",on);
+  if($("mic-title"))$("mic-title").innerHTML=icon(on?"stop":"mic")+esc(title);
+  if($("mic-sub"))$("mic-sub").textContent=sub;
+}
+function skipQuestion(){
+  stopRecog();stopTimer();
+  var q=session.currentQ;
+  session.records.push({question:q,answer:"",skipped:true,overall:0,
+    scores:{relevance:0,structure:0,communication:0,depth:0,confidence:0},
+    good:[],weak:["Skipped — in a real interview, attempt it: even a structured partial answer scores."],
+    hits:[],missed:q.keywords||[],mentions:[],wordCount:0,timeSec:0});
+  session.adaptNote={title:"AI adapting · building up",text:"No problem — skipping is data too. Next question stays supportive; try the coaching checklist this time."};
+  advance();
+}
+function submitAnswer(){
+  var ta=$("answer");
+  var answer=ta.value.trim();
+  if(!answer){
+    showNotice("Your answer is empty. Speak or type a few sentences first — or use Skip if you really cannot attempt this one.","err");
+    ta.focus();return;
+  }
+  stopRecog();stopTimer();
+  if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  var q=session.currentQ;
+  var btn=$("submit-btn");
+  var builtIn=scoreAnswer(q,answer,session.role);
+  function finish(result,engineNote){
+    var rec={question:q,answer:answer,skipped:false,overall:result.overall,scores:result.scores,
+             good:result.good,weak:result.weak,tip:result.tip,structureHint:result.structureHint,
+             wordCount:result.wordCount,hits:result.hits,missed:result.missed,mentions:result.mentions,
+             quote:result.quote,quoteNote:result.quoteNote,stronger:result.stronger,
+             strongerText:result.strongerText||"",engineNote:engineNote||"",
+             timeSec:Math.round((Date.now()-session.questionStartedAt)/1000)};
+    var prev=null;
+    if(session.retryRecord){
+      prev=session.retryRecord.overall;
+      var idx=session.records.indexOf(session.retryRecord);
+      if(idx>=0)session.records[idx]=rec;
+      session.retryRecord=null;
+    }else{
+      session.records.push(rec);
+      if(!q.isFollowup)session.pendingAdapt=adaptAfter(rec.overall);
+    }
+    session.draft="";
+    renderFeedback(rec,prev);
+  }
+  if(ai.connected){
+    if(btn){btn.disabled=true;btn.textContent="AI is reviewing your answer…";}
+    setOrbState("thinking","Thinking about your answer…");
+    aiScoreAnswer(q,answer,session.role).then(function(aiRes){
+      var merged=builtIn;
+      merged.scores=aiRes.scores;
+      merged.overall=Math.round(aiRes.scores.relevance*0.30+aiRes.scores.structure*0.20+
+        aiRes.scores.communication*0.18+aiRes.scores.depth*0.18+aiRes.scores.confidence*0.14);
+      if(aiRes.good.length)merged.good=aiRes.good;
+      if(aiRes.weak.length)merged.weak=aiRes.weak;
+      if(aiRes.tip)merged.tip=aiRes.tip;
+      merged.strongerText=aiRes.strongerText;
+      finish(merged,"Scored by connected AI (Gemini), with the built-in engine checking key points.");
+    }).catch(function(){
+      finish(builtIn,"Connected AI didn't respond in time, so the built-in engine scored this one. Nothing was lost.");
+    });
+  }else{
+    finish(builtIn,"");
+  }
+}
+function advance(){
+  session.followupFor=null;session.retryRecord=null;
+  if(mainAnswered()>=session.total){finishSession();return;}
+  if(session.pendingAdapt){
+    var note=session.pendingAdapt;session.pendingAdapt=null;
+    if(mainAnswered()>0&&mainAnswered()<session.total){
+      note.text+=" "+ENCOURAGEMENTS[Math.floor(Math.random()*ENCOURAGEMENTS.length)];
+    }
+    session.adaptNote=note;
+  }
+  var next=pickNextQuestion();
+  if(!next){finishSession();return;}
+  renderQuestion(next,"");
+}
+
+/* ============ per-answer feedback ============ */
+function barsHTML(scores,animate){
+  return '<div class="bars">'+CATEGORIES.map(function(c){
+    var v=scores[c.id];
+    var cls=v>=65?"":(v>=45?" mid":" low");
+    return '<div class="bar-row cat-'+c.id+'"><b>'+icon(c.icon)+esc(c.name)+'</b>'
+      +'<div class="bar-track" role="img" aria-label="'+esc(c.name)+': '+v+' out of 100"><div class="bar-fill'+cls+'" data-w="'+v+'" style="width:'+(animate&&!reducedMotion()?0:v)+'%"></div></div>'
+      +'<span class="bar-num">'+v+'</span></div>';
+  }).join("")+'</div>';
+}
+function ringHTML(score,stamp){
+  var r=54,circ=2*Math.PI*r,off=circ*(1-score/100);
+  var arc=score>=65?"var(--ink)":(score>=45?"var(--ink-65)":"var(--ink-35)");
+  return '<div class="ring-wrap"><svg viewBox="0 0 128 128" aria-hidden="true">'
+    +'<circle cx="64" cy="64" r="'+r+'" fill="none" stroke="var(--ink-14)" stroke-width="11"/>'
+    +'<circle id="ring-arc" cx="64" cy="64" r="'+r+'" fill="none" stroke="'+arc+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+(reducedMotion()?off:circ).toFixed(1)+'" data-off="'+off.toFixed(1)+'" style="transition:stroke-dashoffset .9s ease"/>'
+    +'</svg><div class="ring-num"><b id="ring-score" data-score="'+score+'">'+(reducedMotion()?score:0)+'</b><span>out of 100</span></div></div>'
+    +(stamp?'<span class="report-stamp" aria-hidden="true">'+icon("award")+'Session<br>complete</span>':"");
+}
+function animateScore(){
+  var num=$("ring-score"),arc=$("ring-arc");
+  if(arc)requestAnimationFrame(function(){arc.style.strokeDashoffset=arc.getAttribute("data-off");});
+  Array.prototype.forEach.call(document.querySelectorAll(".bar-fill[data-w]"),function(el){
+    requestAnimationFrame(function(){el.style.width=el.getAttribute("data-w")+"%";});
+  });
+  if(!num||reducedMotion())return;
+  var target=parseInt(num.getAttribute("data-score"),10),start=null;
+  function step(ts){
+    if(!start)start=ts;
+    var p=clamp((ts-start)/800,0,1);
+    num.textContent=Math.round(target*(1-Math.pow(1-p,3)));
+    if(p<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+function strongerHTML(rec){
+  if(rec.strongerText){
+    return '<div class="answer-view"><p>'+esc(rec.strongerText)+'</p></div>';
+  }
+  return '<div class="answer-view">'+(rec.stronger||[]).map(function(s){
+    return '<p><span class="sec-label">'+esc(s.label)+'</span>'
+      +(s.text?esc(s.text)+" ":"")
+      +(s.fill?'<span class="fill-in">'+esc(s.fill)+'</span>':"")+'</p>';
+  }).join("")+'</div>';
+}
+function renderFeedback(rec,prevScore){
+  view="feedback";setTabs();stopTimer();stopRecog();document.body.setAttribute("data-role",session.role);
+  var q=rec.question;
+  var isLast=mainAnswered()>=session.total&&session.followupFor===null;
+  var mainIdx=session.records.filter(function(r){return !r.question.isFollowup;}).length-1;
+  var canFollow=!q.isFollowup&&rec.overall<75&&!session.followupDone[mainIdx]&&mainAnswered()<=session.total;
+  var deltaHTML="",celebrateHTML="";
+  if(prevScore!==null&&prevScore!==undefined){
+    var d=rec.overall-prevScore;
+    deltaHTML='<span class="delta'+(d<0?" down":"")+'">'+icon(d<0?"alert":"chart")+(d>0?"Retry improved your score by +"+d:d<0?"Retry scored "+d+" vs before — your latest attempt counts":"Same score as your previous attempt")+'</span>';
+    if(d>=10)celebrateHTML='<div class="celebrate" role="status">'+icon("trophy","lg")+'<p><b>+'+d+' points on the retry.</b> That is exactly how interview skill is built — same question, stronger structure.</p></div>';
+  }
+  if(!celebrateHTML&&rec.overall>=85){
+    celebrateHTML='<div class="celebrate" role="status">'+icon("trophy","lg")+'<p><b>Interview-ready answer.</b> Clear point, real detail, clean close — keep this shape for the real room.</p></div>';
+  }
+  var nextLabel=isLast?"See final report":"Next question";
+  var missedHTML="";
+  if(rec.hits&&rec.hits.length||rec.missed&&rec.missed.length){
+    missedHTML='<div class="missed-row">'
+      +(rec.hits.length?'<span class="lbl">'+icon("check")+'You covered:</span>'+rec.hits.slice(0,5).map(function(h){return '<span class="hit-chip">'+icon("check")+esc(h)+'</span>';}).join(""):"")
+      +(rec.missed.length?'<span class="lbl">'+icon("target")+'Still missing:</span>'+rec.missed.slice(0,5).map(function(m){return '<span class="missed-chip">'+esc(m)+'</span>';}).join(""):"")
+      +'</div>';
+  }
+  $("app").innerHTML=
+  '<div class="room">'
+  +celebrateHTML
+  +'<section class="card" aria-label="Feedback">'
+  +'<div class="chips"><span class="chip">'+icon("tag")+esc(q.topic)+'</span><span class="chip plain">'+icon("clock")+rec.wordCount+' words · '+fmtTime(rec.timeSec)+'</span>'
+  +(ai.connected?'<span class="chip plain">'+icon("sparkle")+'Connected AI</span>':'<span class="chip plain">'+icon("sparkle")+'Built-in AI engine</span>')+'</div>'
+  +'<div class="score-head">'+ringHTML(rec.overall)
+  +'<div class="score-head-text">'+deltaHTML+'<p class="verdict">'+esc(verdictFor(rec.overall))+'</p>'
+  +'<p class="sub">'+esc(q.text)+'</p></div></div>'
+  +(rec.engineNote?'<div class="notice info show" role="status">'+esc(rec.engineNote)+'</div>':"")
+  +'<div class="bars-wrap">'+barsHTML(rec.scores,true)+'</div>'
+  +missedHTML
+  +(rec.quote?'<div class="quote-box"><p class="q">“'+esc(rec.quote)+'”</p><p class="q-note">'+esc(rec.quoteNote)+'</p></div>':"")
+  +'</section>'
+  +'<section class="card"><div class="two-col">'
+  +'<div><h2>'+icon("check")+'What was good</h2><ul class="fb-list">'
+  +rec.good.map(function(g){return '<li class="good"><span class="ic" aria-hidden="true">'+icon("check")+'</span><span>'+esc(g)+'</span></li>';}).join("")
+  +'</ul></div>'
+  +'<div><h2>'+icon("pencil")+'What to fix</h2><ul class="fb-list">'
+  +rec.weak.map(function(w){return '<li class="weak"><span class="ic" aria-hidden="true">'+icon("alert")+'</span><span>'+esc(w)+'</span></li>';}).join("")
+  +'</ul></div></div></section>'
+  +'<section class="card"><h2>'+icon("sparkle")+'Your answer, made stronger</h2>'
+  +'<p class="sub">Same content, stronger structure. Highlighted parts are the gaps only you can fill — with your real example.</p>'
+  +'<div class="toggle-row" role="group" aria-label="Answer version">'
+  +'<button type="button" id="ver-yours" aria-pressed="false">'+icon("person")+'Your answer</button>'
+  +'<button type="button" id="ver-stronger" aria-pressed="true">'+icon("sparkle")+'Stronger version</button></div>'
+  +'<div id="answer-view">'+strongerHTML(rec)+'</div>'
+  +'<div class="structure-box">'+esc(rec.structureHint)+'</div>'
+  +'<div class="tip-box"><b>'+icon("bulb")+'One clear tip:</b> '+esc(rec.tip)+'</div>'
+  +'</section>'
+  +'<div class="actions">'
+  +'<button type="button" class="btn btn-ghost" id="retry-btn">'+icon("refresh")+'Retry this question</button>'
+  +(canFollow?'<button type="button" class="btn btn-ink" id="followup-btn">'+icon("message")+'Answer the AI follow-up</button>':"")
+  +'<button type="button" class="btn btn-primary" id="next-btn">'+icon(isLast?"chart":"arrow")+nextLabel+'</button>'
+  +'</div>'
+  +'<p class="kbd-hint">Shortcuts: <kbd>R</kbd> retry · <kbd>N</kbd> next</p>'
+  +(canFollow?'<p class="sub follow-note">Like a real interviewer, there is a follow-up based on what you just said. It can only help your report.</p>':"")
+  +'</div>';
+
+  animateScore();
+  $("ver-yours").addEventListener("click",function(){
+    $("ver-yours").setAttribute("aria-pressed","true");
+    $("ver-stronger").setAttribute("aria-pressed","false");
+    $("answer-view").innerHTML='<div class="answer-view your-answer">'+esc(rec.answer)+'</div>';
+  });
+  $("ver-stronger").addEventListener("click",function(){
+    $("ver-stronger").setAttribute("aria-pressed","true");
+    $("ver-yours").setAttribute("aria-pressed","false");
+    $("answer-view").innerHTML=strongerHTML(rec);
+  });
+  $("retry-btn").addEventListener("click",function(){
+    session.retryRecord=rec;
+    renderQuestion(q,"");
+  });
+  var fb=$("followup-btn");
+  if(fb)fb.addEventListener("click",function(){
+    session.followupDone[mainIdx]=true;
+    session.followupFor=mainIdx;
+    session.retryRecord=null;
+    renderQuestion(buildFollowup(q,rec),"");
+  });
+  $("next-btn").addEventListener("click",function(){
+    if(session.followupFor!==null){
+      session.followupFor=null;session.retryRecord=null;
+      advance();
+    }else{
+      advance();
+    }
+  });
+  window.scrollTo(0,0);
+}
+
+/* ============ final report ============ */
+function summarise(sess){
+  var recs=sess.records;
+  var overall=recs.length?Math.round(recs.reduce(function(a,r){return a+r.overall;},0)/recs.length):0;
+  var catAvg={};
+  CATEGORIES.forEach(function(c){
+    catAvg[c.id]=recs.length?Math.round(recs.reduce(function(a,r){return a+r.scores[c.id];},0)/recs.length):0;
+  });
+  var sorted=recs.slice().sort(function(a,b){return b.overall-a.overall;});
+  var weakCats=CATEGORIES.slice().sort(function(a,b){return catAvg[a.id]-catAvg[b.id];}).slice(0,3);
+  var missedCount={};
+  recs.forEach(function(r){(r.missed||[]).forEach(function(m){missedCount[m]=(missedCount[m]||0)+1;});});
+  var topMissed=Object.keys(missedCount).sort(function(a,b){return missedCount[b]-missedCount[a];}).slice(0,6);
+  var weakTopics=recs.filter(function(r){return r.overall<60;}).map(function(r){return r.question.topic.replace(/ · follow-up$/,"");});
+  return {overall:overall,catAvg:catAvg,best:sorted[0],weakest:sorted[sorted.length-1],
+          weakCats:weakCats,topMissed:topMissed,weakTopics:weakTopics};
+}
+function practicePlan(sess,sum){
+  var plan=[];
+  var tips={
+    relevance:"Drill key terms: pick 3 topics from this role, list 5 must-say terms for each, then answer out loud using all of them.",
+    structure:"Practise the 4-beat frame (answer → how → example → close) on 5 questions. Say the signposts out loud: first, then, for example, finally.",
+    communication:"Record 3 answers on your phone. Count fillers, then re-record replacing each filler with a silent pause.",
+    depth:"Write down 4 project stories (problem, what you did, result). Reuse them as the example in almost any answer.",
+    confidence:"Do one timed 5-question session daily this week, standing up, no pausing the timer. Reps build fluency."
+  };
+  sum.weakCats.forEach(function(c){plan.push("<b>"+esc(c.name)+" ("+sum.catAvg[c.id]+")</b> — "+tips[c.id]);});
+  if(sum.topMissed.length){
+    plan.push("<b>Key points you kept missing:</b> "+sum.topMissed.map(esc).join(", ")+". Read up on these first — they are the fastest score available.");
+  }
+  if(sum.weakest&&!sum.weakest.skipped){
+    plan.push("<b>Revisit “"+esc(sum.weakest.question.topic)+"”</b> — your weakest topic this session ("+sum.weakest.overall+"). Then use “Practice my weak areas” below.");
+  }else if(sum.weakest&&sum.weakest.skipped){
+    plan.push("<b>Never skip cold</b> — you skipped “"+esc(sum.weakest.question.topic)+"”. In the real room, a structured partial answer always beats silence.");
+  }
+  plan.push("<b>Next session:</b> same role, "+(sum.overall>=72?"one difficulty level up":"same difficulty")+", and beat "+sum.overall+". Small, daily, out loud.");
+  return plan;
+}
+function finishSession(){
+  stopTimer();stopRecog();
+  if(session&&!session.saved){pastSessions.unshift(session);session.saved=true;savePastSessions();}
+  renderReport(session);
+}
+function renderReport(sess){
+  view="report";setTabs();stopTimer();stopRecog();document.body.setAttribute("data-role",sess.role);
+  var sum=summarise(sess);
+  var dateStr=sess.startedAt.toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"});
+  var qa=sess.records.map(function(r,i){
+    var excerpt=r.skipped?"Skipped.":(r.answer.length>220?r.answer.slice(0,220)+"…":r.answer);
+    return '<div class="qa-item"><div class="qa-head"><b>'+(i+1)+'. '+esc(r.question.topic)+(r.question.isFollowup?' <span class="chip plain">follow-up</span>':"")+'</b>'
+      +'<span class="qa-score '+(r.overall>=65?"score-good":(r.overall>=45?"score-mid":"score-weak"))+'">'+r.overall+'</span></div>'
+      +'<p>'+esc(r.question.text)+'</p><p>'+esc(excerpt)+'</p></div>';
+  }).join("");
+  $("app").innerHTML=
+  '<div class="room">'
+  +(sum.overall>=72?'<div class="celebrate" role="status">'+icon("trophy","lg")+'<p><b>Strong session.</b> This is the level that gets callbacks — now make it your floor, not your ceiling.</p></div>':"")
+  +'<h1 class="page-title">Your interview report</h1>'
+  +'<p class="lede">'+esc(roleName(sess.role))+' · '+esc(sess.level)+' · '+esc(diffName(sess.difficulty))+' start, adaptive · '+sess.records.length+' answers · '+esc(dateStr)+'</p>'
+  +'<section class="card"><div class="score-head">'+ringHTML(sum.overall,true)
+  +'<div class="score-head-text"><p class="grade">'+icon("award")+esc(gradeFor(sum.overall))+'</p>'
+  +'<p class="verdict">'+esc(verdictFor(sum.overall))+'</p>'
+  +'<p class="sub">Overall score across '+sess.records.length+' answers.</p></div></div>'
+  +'<div class="bars-wrap">'+barsHTML(sum.catAvg,true)+'</div></section>'
+  +'<section class="card"><div class="two-col">'
+  +'<div><h2>'+icon("target")+'Top weak areas</h2><ul class="fb-list">'
+  +sum.weakCats.map(function(c){return '<li class="weak"><span class="ic" aria-hidden="true">'+icon("alert")+'</span><span><b>'+esc(c.name)+'</b> — '+sum.catAvg[c.id]+'/100</span></li>';}).join("")
+  +'</ul>'
+  +(sum.topMissed.length?'<div class="weak-chips">'+sum.topMissed.map(function(m){return '<span class="missed-chip">'+esc(m)+'</span>';}).join("")+'</div>':"")
+  +'</div>'
+  +'<div><h2>'+icon("trophy")+'Best &amp; weakest</h2><ul class="fb-list">'
+  +(sum.best?'<li class="good"><span class="ic" aria-hidden="true">'+icon("check")+'</span><span><b>Best:</b> '+esc(sum.best.question.topic)+' ('+sum.best.overall+')</span></li>':"")
+  +(sum.weakest?'<li class="weak"><span class="ic" aria-hidden="true">'+icon("alert")+'</span><span><b>Weakest:</b> '+esc(sum.weakest.question.topic)+' ('+sum.weakest.overall+')</span></li>':"")
+  +'</ul></div></div></section>'
+  +'<section class="card"><h2>'+icon("book")+'Your practice plan</h2>'
+  +'<ol class="plan-list">'+practicePlan(sess,sum).map(function(p){return "<li><span>"+p+"</span></li>";}).join("")+'</ol></section>'
+  +'<section class="card"><h2>'+icon("list")+'Question by question</h2><div class="qa-list">'+qa+'</div></section>'
+  +'<div class="actions">'
+  +'<button type="button" class="btn btn-ghost" id="download-btn">'+icon("download")+'Download report</button>'
+  +'<button type="button" class="btn btn-ink" id="weak-btn">'+icon("target")+'Practice my weak areas</button>'
+  +'<button type="button" class="btn btn-primary" id="again-btn">'+icon("refresh")+'New interview</button>'
+  +'</div>'
+  +'<div class="end-row"><button type="button" class="link-btn" id="dash-btn">'+icon("chart")+'View dashboard</button></div>'
+  +'</div>';
+  animateScore();
+  $("again-btn").addEventListener("click",function(){session=null;renderSetup();});
+  $("dash-btn").addEventListener("click",renderDashboard);
+  $("download-btn").addEventListener("click",function(){downloadReport(sess,sum);});
+  $("weak-btn").addEventListener("click",function(){
+    config.role=sess.role;config.level=sess.level;config.mode=sess.mode;
+    config.difficulty=sess.difficulty;config.count=5;
+    var topics=sum.weakTopics.length?sum.weakTopics:(sum.weakest?[sum.weakest.question.topic.replace(/ · follow-up$/,"")]:[]);
+    startSession({cfg:{role:sess.role,level:sess.level,difficulty:sess.difficulty,count:5,mode:sess.mode},
+                  topics:topics,label:"Weak-area practice"});
+  });
+  window.scrollTo(0,0);
+}
+function downloadReport(sess,sum){
+  var lines=["InterviewAI — Mock Interview Report",
+    roleName(sess.role)+" · "+sess.level+" · "+diffName(sess.difficulty)+" (adaptive) · "+sess.startedAt.toLocaleString(),
+    "Overall: "+sum.overall+"/100 ("+gradeFor(sum.overall)+")",""];
+  CATEGORIES.forEach(function(c){lines.push(c.name+": "+sum.catAvg[c.id]+"/100");});
+  if(sum.topMissed.length)lines.push("","Key points missed most: "+sum.topMissed.join(", "));
+  lines.push("","Question by question:");
+  sess.records.forEach(function(r,i){
+    lines.push("","Q"+(i+1)+" ["+r.question.topic+"] score "+r.overall,r.question.text,
+      r.skipped?"(skipped)":"Your answer: "+r.answer);
+    if(r.weak&&r.weak.length)lines.push("Fix: "+r.weak.join(" "));
+  });
+  var blob=new Blob([lines.join("\n")],{type:"text/plain"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="interview-report.txt";
+  document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+}
+
+/* ============ dashboard / history (saved on this device) ============ */
+function streakDays(){
+  if(!pastSessions.length)return 0;
+  var days={};
+  pastSessions.forEach(function(s){days[s.startedAt.toDateString()]=true;});
+  var streak=0,d=new Date();
+  if(!days[d.toDateString()])d.setDate(d.getDate()-1);
+  while(days[d.toDateString()]){streak++;d.setDate(d.getDate()-1);}
+  return streak;
+}
+function trendSVG(){
+  var pts=pastSessions.slice().reverse().map(function(s){return summarise(s).overall;});
+  if(pts.length<2)return '<p class="sub" style="margin-top:12px">Finish one more session and your score trend will draw itself here.</p>';
+  var w=640,h=170,pad=26;
+  var step=(w-pad*2)/(pts.length-1);
+  var coords=pts.map(function(v,i){return [pad+i*step, h-pad-(v/100)*(h-pad*2)];});
+  var path=coords.map(function(c,i){return (i?"L":"M")+c[0].toFixed(1)+" "+c[1].toFixed(1);}).join(" ");
+  var dots=coords.map(function(c,i){
+    return '<circle cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="6" fill="var(--cream)" stroke="var(--ink)" stroke-width="2.5"/>'
+      +'<text x="'+c[0].toFixed(1)+'" y="'+(c[1]-13).toFixed(1)+'" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">'+pts[i]+'</text>';
+  }).join("");
+  return '<svg class="trend-svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Score trend: '+pts.join(", ")+'">'
+    +'<line x1="'+pad+'" y1="'+(h-pad)+'" x2="'+(w-pad)+'" y2="'+(h-pad)+'" stroke="var(--ink-22)" stroke-width="2"/>'
+    +'<path d="'+path+'" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+dots+'</svg>';
+}
+function renderDashboard(){
+  view="dashboard";setTabs();stopTimer();stopRecog();
+  var total=pastSessions.length;
+  var sums=pastSessions.map(summarise);
+  var avg=total?Math.round(sums.reduce(function(a,s){return a+s.overall;},0)/total):0;
+  var best=total?Math.max.apply(null,sums.map(function(s){return s.overall;})):0;
+  var catAvg={};
+  CATEGORIES.forEach(function(c){
+    catAvg[c.id]=total?Math.round(sums.reduce(function(a,s){return a+s.catAvg[c.id];},0)/total):0;
+  });
+  var weakCats=total?CATEGORIES.slice().sort(function(a,b){return catAvg[a.id]-catAvg[b.id];}).slice(0,2):[];
+  var missedAll={};
+  sums.forEach(function(s){s.topMissed.forEach(function(m){missedAll[m]=(missedAll[m]||0)+1;});});
+  var weakChips=Object.keys(missedAll).sort(function(a,b){return missedAll[b]-missedAll[a];}).slice(0,6);
+  var items=pastSessions.map(function(s,i){
+    var sum=sums[i];
+    var when=s.startedAt.toLocaleDateString(undefined,{day:"numeric",month:"short"})+" · "+
+             s.startedAt.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+    return '<button type="button" class="past-item" data-past="'+i+'" data-role="'+esc(s.role)+'">'
+      +'<span class="past-ic" aria-hidden="true">'+icon(roleIcon(s.role))+'</span>'
+      +'<span class="past-main"><b>'+esc(roleName(s.role))+' · '+esc(diffName(s.difficulty))+(s.focusLabel?' · '+esc(s.focusLabel):"")+'</b>'
+      +'<span class="meta">'+esc(s.level)+' · '+s.records.length+' answers · '+esc(when)+'</span></span>'
+      +'<span class="past-score '+(sum.overall>=65?"score-good":(sum.overall>=45?"score-mid":"score-weak"))+'">'+sum.overall+'<small>score</small></span></button>';
+  }).join("");
+  $("app").innerHTML=
+  '<h1 class="page-title">Your progress</h1>'
+  +'<p class="lede">Your saved sessions on this device. Finish an interview and it lands here with its full report — still here when you come back.</p>'
+  +'<div class="stat-grid">'
+  +'<div class="stat"><span class="stat-ic" aria-hidden="true">'+icon("history")+'</span><b>'+total+'</b><span>Sessions</span></div>'
+  +'<div class="stat"><span class="stat-ic" aria-hidden="true">'+icon("chart")+'</span><b>'+(total?avg:"—")+'</b><span>Average score</span></div>'
+  +'<div class="stat"><span class="stat-ic" aria-hidden="true">'+icon("trophy")+'</span><b>'+(total?best:"—")+'</b><span>Best score</span></div>'
+  +'<div class="stat"><span class="stat-ic" aria-hidden="true">'+icon("flame")+'</span><b>'+streakDays()+'</b><span>Day streak</span></div>'
+  +'</div>'
+  +(total
+    ? '<div class="dash-grid"><div>'
+      +'<section class="card"><h2>'+icon("target")+'Skills across sessions</h2><p class="sub">Average category scores — your weakest two are your fastest wins.</p>'
+      +'<div class="bars-wrap">'+barsHTML(catAvg,true)+'</div>'
+      +'<div class="weak-chips">'+weakCats.map(function(c){return '<span class="missed-chip">Focus: '+esc(c.name)+' · '+catAvg[c.id]+'</span>';}).join("")
+      +weakChips.map(function(m){return '<span class="missed-chip">'+esc(m)+'</span>';}).join("")+'</div></section></div>'
+      +'<div><section class="card"><h2>'+icon("chart")+'Score trend</h2>'+trendSVG()+'</section></div></div>'
+      +'<section class="card"><h2>'+icon("history")+'Past sessions</h2><p class="sub">Tap a session to open its full report.</p>'+items+'</section>'
+    : '<section class="card empty"><span class="empty-ic" aria-hidden="true">'+icon("brand","lg")+'</span><b>No sessions yet</b><p>Your first mock interview takes about five minutes — and the interviewer adapts to you from the first answer.</p>'
+      +'<button type="button" class="btn btn-primary btn-auto" id="empty-start">'+icon("play")+'Start your first interview</button></section>');
+  animateScore();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-past]"),function(btn){
+    btn.addEventListener("click",function(){
+      renderReport(pastSessions[parseInt(btn.getAttribute("data-past"),10)]);
+    });
+  });
+  var es=$("empty-start");
+  if(es)es.addEventListener("click",renderSetup);
+  window.scrollTo(0,0);
+}
+
+/* ============ keyboard shortcuts + init ============ */
+document.addEventListener("keydown",function(ev){
+  var tag=(ev.target&&ev.target.tagName)||"";
+  var typing=tag==="TEXTAREA"||tag==="INPUT";
+  if(view==="interview"&&(ev.ctrlKey||ev.metaKey)&&ev.key==="Enter"){
+    ev.preventDefault();submitAnswer();return;
+  }
+  if(view==="feedback"&&!typing&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
+    if(ev.key==="r"||ev.key==="R"){var r=$("retry-btn");if(r)r.click();}
+    if(ev.key==="n"||ev.key==="N"){var n=$("next-btn");if(n)n.click();}
+  }
+});
+$("tab-practice").addEventListener("click",renderSetup);
+$("tab-dashboard").addEventListener("click",renderDashboard);
+renderSetup();
+</script>
+</body>
+</html>
