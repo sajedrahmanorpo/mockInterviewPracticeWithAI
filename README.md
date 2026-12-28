@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="InterviewAI logo" width="120" />
+  <img src="assets/logo.svg" alt="InterviewAI logo" width="160" />
 </p>
 
 <h1 align="center">InterviewAI</h1>
@@ -9,6 +9,25 @@
 <p align="center">
   <a href="https://interviewai-iota-vert.vercel.app/">Live website</a>
 </p>
+
+<p align="center">
+  English
+</p>
+
+<p align="center">
+  <img alt="AI mock interview" src="https://img.shields.io/badge/AI-mock%20interview-20303c">
+  <img alt="voice" src="https://img.shields.io/badge/voice-e4573d">
+</p>
+
+<p align="center">
+  <a href="https://interviewai-iota-vert.vercel.app/">
+    <img alt="Live site" src="https://img.shields.io/badge/Live%20site-e4573d?style=for-the-badge">
+  </a>
+  <a href="https://github.com/sajedrahmanorpo/mockInterviewPracticeWithAI/archive/refs/heads/main.zip">
+    <img alt="Download ZIP" src="https://img.shields.io/badge/Download%20ZIP-20303c?style=for-the-badge">
+  </a>
+</p>
+
 
 ## Features
 
@@ -39,7 +58,7 @@
 No build step and no dependencies — it is a single static page.
 
 ```bash
-# clone, then either open index.html in your browser, or serve it:
+<h1 align="center">clone, then either open index.html in your browser, or serve it:</h1>
 python3 -m http.server 8000
 # then visit http://localhost:8000
 ```
