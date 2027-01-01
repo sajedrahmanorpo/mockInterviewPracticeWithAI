@@ -77,3 +77,7 @@ Plain HTML, CSS, and JavaScript in one `index.html` — no framework, no build s
 ## License
 
 [MIT](LICENSE)
+
+---
+
+Made by Sajed Rahman
